@@ -60,8 +60,8 @@ for (const size of [
     await page.goto('./#/studio')
     await page.getByTestId('studio-colouring').click()
     await expect(page.getByTestId('theme-animals')).toBeVisible()
-    // Eight shelves; the first one's six pictures show, plus "listen and colour" and the blank page.
-    await expect(page.locator('[data-testid^="theme-"]')).toHaveCount(8)
+    // Eight shelves and the drawing one; the first one's six pictures show, plus "listen and colour" and the blank page.
+    await expect(page.locator('[data-testid^="theme-"]')).toHaveCount(9)
     await expect(page.locator('[data-testid^="picture-"]')).toHaveCount(8)
     await shot(page, `${size.name}-shelf`)
 
@@ -229,5 +229,74 @@ test('every picture in the library opens, with every one of its areas there to c
     await page.goto(`./#/colour/${p.id}`)
     await expect(canvas(page), p.id).toHaveAttribute('data-ready', 'true')
     await expect(canvas(page), p.id).toHaveAttribute('data-areas', String(parts))
+  }
+})
+
+test('step-by-step drawing: each step shows its guide, her lines stay, the finished drawing goes to her gallery', async ({ page }) => {
+  for (const size of [
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size)
+    if (size.width === 1024) await onboard(page)
+    await page.goto('./#/colour')
+    await page.getByTestId('theme-draw').click()
+    await expect(page.getByTestId('picture-listen')).toHaveCount(0)
+    await shot(page, `${size.width}-draw-shelf`)
+    await page.getByTestId('guide-balloon').click()
+    const paper = page.getByTestId('draw-canvas')
+    await expect(paper).toHaveAttribute('data-ready', 'true')
+    for (const id of ['draw-canvas', 'draw-next', 'draw-done', 'draw-white']) await expect(page.getByTestId(id)).toBeInViewport({ ratio: 0.98 })
+
+    // Step 1: a line of her own, anywhere on the paper. Nothing checks where it goes.
+    const box = (await paper.boundingBox())!
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.5, { steps: 6 })
+    await page.mouse.up()
+    const inked = () =>
+      paper.evaluate((c) => {
+        const el = c as HTMLCanvasElement
+        return (el.getContext('2d') as CanvasRenderingContext2D).getImageData(Math.round(el.width * 0.45), Math.round(el.height * 0.4), 1, 1).data[3]
+      })
+    expect(await inked()).toBe(255)
+    await shot(page, `${size.width}-draw-step1`)
+
+    await page.getByTestId('draw-undo').click()
+    expect(await inked()).toBe(0)
+    await page.getByTestId('draw-redo').click()
+    expect(await inked()).toBe(255)
+
+    // The balloon has three steps; after the last one the guide is gone and her drawing is left.
+    await page.getByTestId('draw-next').click()
+    await expect(paper).toHaveAttribute('data-step', '2')
+    await expect(page.getByTestId('draw-guide')).toBeVisible()
+    await shot(page, `${size.width}-draw-step2`)
+    await page.getByTestId('draw-next').click()
+    await page.getByTestId('draw-next').click()
+    await expect(page.getByTestId('draw-guide')).toHaveCount(0)
+    await expect(page.getByTestId('draw-next')).toHaveCount(0)
+    expect(await inked()).toBe(255)
+    await shot(page, `${size.width}-draw-finished`)
+
+    await page.getByTestId('draw-done').click()
+    await expect(page).toHaveURL(/#\/studio\/gallery/)
+    await expect(page.locator('main img').first()).toBeVisible()
+  }
+})
+
+test('every drawing guide opens with as many steps as it has spoken lines', async ({ page }) => {
+  await onboard(page)
+  const guides = (JSON.parse(readFileSync(join(process.cwd(), 'content', 'studio.json'), 'utf8')) as { guides: { id: string; steps: unknown[] }[] }).guides
+  for (const g of guides) {
+    await page.goto(`./#/draw/${g.id}`)
+    await expect(page.getByTestId('draw-canvas')).toHaveAttribute('data-ready', 'true')
+    for (let i = 1; i < g.steps.length; i++) {
+      await expect(page.getByTestId('draw-guide')).toBeVisible()
+      await page.getByTestId('draw-next').click()
+    }
+    await expect(page.getByTestId('draw-canvas')).toHaveAttribute('data-step', String(g.steps.length))
+    await page.getByTestId('draw-next').click()
+    await expect(page.getByTestId('draw-guide')).toHaveCount(0)
   }
 })

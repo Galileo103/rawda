@@ -7,6 +7,7 @@ import { Screen, TopBar } from '../../design/ui'
 import { audio } from '../../services/audio/AudioService'
 import { useSpeakOnMount, voice } from '../common'
 import { useLearnedPools } from '../games/useLearned'
+import { guideUrl } from './guides'
 import { libraryUrl } from './library'
 import { pickAsk } from './listen'
 import s from './studio.module.css'
@@ -19,8 +20,10 @@ export function ColourShelf() {
   const { settings, t } = useApp()
   const navigate = useNavigate()
   const lang = settings.practiceLang
-  const { themes, library } = content.studio
-  const [themeId, setThemeId] = useState(themes[0]?.id)
+  const { themes, library, guides } = content.studio
+  // The last shelf holds the step-by-step drawings instead of pictures to colour.
+  const DRAW = 'draw'
+  const [themeId, setThemeId] = useState<string | undefined>(themes[0]?.id)
   useSpeakOnMount(voice(lang).colourPick, lang)
   const pools = useLearnedPools()
 
@@ -45,22 +48,59 @@ export function ColourShelf() {
             <span lang={settings.uiLang}>{th.title[settings.uiLang]}</span>
           </button>
         ))}
+        {guides.length > 0 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={themeId === DRAW}
+            className={`${s.shelfTheme} ${s.shelfDraw}`}
+            data-testid="theme-draw"
+            onClick={() => {
+              void audio.speak(voice(lang).drawPick, lang)
+              setThemeId(DRAW)
+            }}
+          >
+            <Icon name="brush" size={48} />
+            <span lang={settings.uiLang}>{t.colouring.draw}</span>
+          </button>
+        )}
       </div>
       <div className={s.shelfGrid}>
-        <button
-          type="button"
-          className={`${s.shelfPicture} ${s.shelfListen}`}
-          aria-label={t.colouring.listen}
-          data-testid="picture-listen"
-          onClick={() => {
-            const pick = pickAsk(library, pools, undefined)
-            if (!pick) return
-            void audio.speak(voice(lang).colourListen, lang)
-            navigate(`/colour/${pick.picture.id}?ask=${pick.color}`)
-          }}
-        >
-          <Icon name="speaker" size={64} />
-        </button>
+        {themeId === DRAW &&
+          guides.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              className={s.shelfPicture}
+              aria-label={g.title[settings.uiLang]}
+              data-testid={`guide-${g.id}`}
+              onClick={() => {
+                audio.sfx('tap')
+                navigate(`/draw/${g.id}`)
+              }}
+            >
+              <img src={guideUrl(g.id)} alt="" draggable={false} />
+              <span className={s.shelfLevel} aria-hidden="true">
+                {'●'.repeat(g.steps.length)}
+              </span>
+            </button>
+          ))}
+        {themeId !== DRAW && (
+          <button
+            type="button"
+            className={`${s.shelfPicture} ${s.shelfListen}`}
+            aria-label={t.colouring.listen}
+            data-testid="picture-listen"
+            onClick={() => {
+              const pick = pickAsk(library, pools, undefined)
+              if (!pick) return
+              void audio.speak(voice(lang).colourListen, lang)
+              navigate(`/colour/${pick.picture.id}?ask=${pick.color}`)
+            }}
+          >
+            <Icon name="speaker" size={64} />
+          </button>
+        )}
         {library
           .filter((p) => p.theme === themeId)
           .sort((a, b) => a.level - b.level)

@@ -96,11 +96,24 @@ for (const p of bundle.studio.library) {
   }
 }
 
+/** Drawing guides: every guide has its file, with exactly one step in the file per spoken step. */
+for (const g of bundle.studio.guides) {
+  const file = join(ROOT, 'public', 'assets', 'coloring', 'guides', `${g.id}.svg`)
+  if (!existsSync(file)) {
+    errors.push(`studio.json guide ${g.id}: missing public/assets/coloring/guides/${g.id}.svg`)
+    continue
+  }
+  const svg = readFileSync(file, 'utf8')
+  if (!svg.includes('viewBox="0 0 72 72"')) errors.push(`coloring/guides/${g.id}.svg: viewBox must be "0 0 72 72"`)
+  const inFile = (/<g id="steps">([\s\S]*)<\/g>\s*<\/svg>/.exec(svg)?.[1].match(/<g>/g) ?? []).length
+  if (inFile !== g.steps.length) errors.push(`coloring/guides/${g.id}.svg: ${inFile} step(s) in the file, ${g.steps.length} in studio.json`)
+}
+
 const items = bundle.activities.reduce((n, a) => n + a.items.length, 0)
 console.log(
   `content: ${bundle.areas.length} areas, ${bundle.activities.length} activities (${items} items), ` +
     `${bundle.stories.length} stories, ${bundle.lexicon.size} words, ${bundle.rewards.length} rewards, ` +
-    `${bundle.studio.pages.length} coloring pages, ${bundle.studio.library.length} library pictures, ` +
+    `${bundle.studio.pages.length} coloring pages, ${bundle.studio.library.length} library pictures, ${bundle.studio.guides.length} drawing guides, ` +
     `${bundle.quran ? `Quran: ${bundle.quran.surahs.length} surahs` : 'no Quran data'}`,
 )
 

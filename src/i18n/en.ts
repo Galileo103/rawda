@@ -144,6 +144,8 @@ export const en = {
     listen: 'Listen and colour',
     again: 'Say it again',
     next: 'Another picture',
+    draw: 'Let’s draw',
+    nextStep: 'Next step',
   },
   writing: {
     title: 'Writing room',
@@ -730,6 +732,8 @@ export const en = {
     colourPick: 'Which picture shall we colour?',
     colourModel: 'Let’s colour it like the picture!',
     colourListen: 'Listen, then colour!',
+    drawPick: 'Let’s draw step by step!',
+    drawDone: 'The drawing is finished! Let’s colour it.',
     colourAsk: {
       red: 'Let’s colour it red.',
       blue: 'Let’s colour it blue.',

@@ -17,6 +17,7 @@ import { StoryLibrary } from '../features/stories/StoryLibrary'
 import { StoryReader } from '../features/stories/StoryReader'
 import { ColourScreen } from '../features/studio/ColourScreen'
 import { ColourShelf } from '../features/studio/ColourShelf'
+import { DrawScreen } from '../features/studio/DrawScreen'
 import { GalleryScreen } from '../features/studio/GalleryScreen'
 import { StudioScreen } from '../features/studio/StudioScreen'
 import { StrokeGuide } from '../features/writing/StrokeGuide'
@@ -49,6 +50,7 @@ export function App() {
               <Route path="/studio/gallery" element={<GalleryScreen />} />
               <Route path="/colour" element={<ColourShelf />} />
               <Route path="/colour/:pictureId" element={<ColourScreen />} />
+              <Route path="/draw/:guideId" element={<DrawScreen />} />
               <Route path="/write" element={<WritingRoom />} />
               <Route path="/write/guide" element={<StrokeGuide />} />
               <Route path="/write/:entryId" element={<WritingScreen />} />

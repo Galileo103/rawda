@@ -7,6 +7,7 @@
 | Mascot "Hala", app icon, story backgrounds, UI icons | Original artwork for Al Rawda (SVG in source code) | Project-owned | |
 | Coloring pages (`public/assets/coloring/*.svg`) | Original artwork for Al Rawda | Project-owned | |
 | Colouring library (`public/assets/coloring/lib/*.svg`) | 72 pictures. 27 original pictures for Al Rawda; 25 adapted from OpenMoji 15.1.0 (apple, bag, ball, balloon, bear, boat, bread, cheese, cherries, chicken, cupcake, dog, drum, gift, grapes, hat, icecream, kite, lemon, moon, mushroom, orange, pear, strawberry, watermelon); 20 numeral outlines (`num-*`, `num-ar-*`) traced from the app font Baloo Bhaijaan 2 | Originals: project-owned. Adapted: **CC BY-SA 4.0**. Numerals: SIL Open Font License 1.1 | Each file says which it is. Adapted files are modified (shading removed, areas closed, lines thickened) and stay under CC BY-SA 4.0; the change is stated in Parent area → Privacy & about. |
+| Drawing guides (`public/assets/coloring/guides/*.svg`) | 12 original step-by-step drawing guides for Al Rawda | Project-owned | Each file says so. One `<g>` per step. |
 | Font: Baloo Bhaijaan 2 | `@fontsource-variable/baloo-bhaijaan-2` (Ek Type) | SIL Open Font License 1.1 | Bundled, offline |
 | Font: Amiri Quran | `@fontsource/amiri-quran` (Khaled Hosny) | SIL Open Font License 1.1 | Quran text |
 | Quran text (`content/quran/surahs.json`) | Tanzil Quran Text, Uthmani 1.1, https://tanzil.net | CC BY 3.0, verbatim only | Notice stored in the file; see RELIGIOUS_SOURCES.md |

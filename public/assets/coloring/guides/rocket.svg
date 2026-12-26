@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Original drawing guide for Al Rawda. Each <g> inside #steps is one step to draw, in order. -->
+  <g id="steps">
+    <g><path d="M36 6Q51 22 48 50H24Q21 22 36 6Z"/></g>
+    <g><circle cx="36" cy="28" r="6"/></g>
+    <g><path d="M24 38L12 58L24 50M48 38L60 58L48 50"/></g>
+    <g><path d="M29 51L36 68L43 51"/></g>
+  </g>
+</svg>

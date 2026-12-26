@@ -74,6 +74,10 @@ export function collectNarration(bundle: ContentBundle, dicts: Record<Lang, RawD
     for (const b of bundle.breaks) add(lang, b.say[lang])
     for (const th of bundle.studio.themes) add(lang, th.title[lang])
     for (const p of bundle.studio.library) add(lang, p.title[lang])
+    for (const g of bundle.studio.guides) {
+      add(lang, g.title[lang])
+      for (const st of g.steps) add(lang, st[lang])
+    }
     for (const line of gameLines(lang, d)) add(lang, line)
     for (const line of funGameLines(lang, d, bundle.lexicon, bundle.activities)) add(lang, line)
     for (const line of writingLines(lang, d)) add(lang, line)

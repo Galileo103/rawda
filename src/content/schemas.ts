@@ -414,5 +414,18 @@ export const StudioZ = z.object({
       }),
     )
     .default([]),
+  /**
+   * Step-by-step drawing guides: one file per drawing at assets/coloring/guides/<id>.svg, with one
+   * <g> per step inside <g id="steps">. `steps` is what Hala says for each step, in the same order.
+   */
+  guides: z
+    .array(
+      z.object({
+        id: Id,
+        title: z.object({ ar: z.string().min(1), en: z.string().min(1) }),
+        steps: z.array(z.object({ ar: z.string().min(1), en: z.string().min(1) })).min(2).max(5),
+      }),
+    )
+    .default([]),
 })
 export type StudioContent = z.infer<typeof StudioZ>

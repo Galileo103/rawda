@@ -418,3 +418,31 @@
 .shelfThemes {
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
 }
+
+/* Step-by-step drawing: its shelf, and the dots that show how far along she is. */
+.shelfDraw {
+  border-style: dashed;
+  border-color: var(--sun, #ff8a1f);
+}
+
+.shelfDraw {
+  align-content: center;
+}
+
+.shelfThemes {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+
+.stepNext {
+  display: grid;
+  justify-items: center;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--leaf);
+  color: #fff;
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
