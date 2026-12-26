@@ -400,6 +400,19 @@ export const StudioZ = z.object({
    * Colouring library: one file per picture at assets/coloring/lib/<id>.svg, made of closed
    * areas (see scripts/validate-content.ts). Level 1 = a few large areas … 3 = more detail.
    */
-  library: z.array(z.object({ id: Id, theme: Id, level: z.union([z.literal(1), z.literal(2), z.literal(3)]), title: z.object({ ar: z.string().min(1), en: z.string().min(1) }) })).default([]),
+  library: z
+    .array(
+      z.object({
+        id: Id,
+        theme: Id,
+        level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+        title: z.object({ ar: z.string().min(1), en: z.string().min(1) }),
+        /** The lexicon word this picture shows: "listen and colour" asks for it once she has learned the word. */
+        lex: Id.optional(),
+        /** The number this picture shows (1–10): asked for once she has learned the number. */
+        number: z.number().int().min(1).max(10).optional(),
+      }),
+    )
+    .default([]),
 })
 export type StudioContent = z.infer<typeof StudioZ>

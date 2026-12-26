@@ -10,9 +10,11 @@ import { dict, fmt } from '../../i18n'
 import { audio } from '../../services/audio/AudioService'
 import { getDrawing, saveDrawing } from '../../services/repos/drawings'
 import { grantEarnedRewards } from '../../services/repos/progress'
-import { voice } from '../common'
+import { randomLine, voice } from '../common'
+import { useLearnedPools } from '../games/useLearned'
 import { hexToRgba, loadImage } from './canvasTools'
 import { type LoadedPicture, libraryPageId, loadPicture } from './library'
+import { ASK_DONE, isAskColor, pickAsk, regionShare } from './listen'
 import { History, PICTURE_SIZE as SIZE, fillRegion, regionAt, regionMask } from './regions'
 import s from './studio.module.css'
 
@@ -26,10 +28,20 @@ const ERASER_PX = 56
  * Her work is saved whenever she leaves, and "done" puts it in her gallery.
  */
 export function ColourScreen() {
-  const { settings, t } = useApp()
-  const navigate = useNavigate()
   const { pictureId = '' } = useParams()
   const [params] = useSearchParams()
+  // A new picture or a new request starts on clean paper.
+  return <ColourBoard key={`${pictureId}:${params.get('ask') ?? ''}`} pictureId={pictureId} />
+}
+
+function ColourBoard({ pictureId }: { pictureId: string }) {
+  const { settings, t } = useApp()
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const pools = useLearnedPools()
+  // "Listen and colour": Hala asks for a colour; any other colour is gently asked again, never wrong.
+  const askParam = params.get('ask')
+  const ask = isAskColor(askParam) ? askParam : undefined
   const lang = settings.practiceLang
   const picture = content.studio.library.find((p) => p.id === pictureId)
   const inside = settings.colourInsideLines !== false
@@ -44,6 +56,11 @@ export function ColourScreen() {
   const drawingId = useRef<string | undefined>(undefined)
 
   const [linesUrl, setLinesUrl] = useState<string>()
+  const [modelUrl, setModelUrl] = useState<string>()
+  const [areas, setAreas] = useState(0)
+  const [showModel, setShowModel] = useState(false)
+  const [won, setWon] = useState(false)
+  const [hint, setHint] = useState(false)
   const [tool, setTool] = useState<Tool>('fill')
   const [color, setColor] = useState<ColorKey>('red')
   const [steps, setSteps] = useState({ undo: false, redo: false })
@@ -58,13 +75,15 @@ export function ColourScreen() {
     let cancelled = false
     void audio.speakAll([
       { text: picture.title[lang], lang },
-      { text: voice(lang).colourHello, lang },
+      { text: ask ? voice(lang).colourAsk[ask] : voice(lang).colourHello, lang },
     ])
     void (async () => {
       const pic = await loadPicture(picture.id)
       if (cancelled) return
       loaded.current = pic
       setLinesUrl(pic.linesUrl)
+      setModelUrl(pic.modelUrl)
+      setAreas(pic.areas)
       // Reopened from the gallery: carry on with what she had coloured.
       const saved = params.get('open') ? await getDrawing(params.get('open') as string) : undefined
       const c = ctx()
@@ -168,6 +187,22 @@ export function ColourScreen() {
     c.globalCompositeOperation = 'source-over'
   }
 
+  /** After each touch in "listen and colour": cheer when the asked colour is there, or ask again kindly. */
+  const afterTouch = (region: number | null) => {
+    const c = ctx()
+    const pic = loaded.current
+    if (!ask || won || !c || !pic) return
+    if (regionShare(c.getImageData(0, 0, SIZE, SIZE), pic.regions, pic.main, hexToRgba(COLOR_HEX[ask])) >= ASK_DONE) {
+      setWon(true)
+      setHint(false)
+      audio.sfx('correct')
+      void audio.speak(randomLine(voice(lang).praise), lang)
+    } else if (region === pic.main && color !== ask) {
+      setHint(true)
+      void audio.speak(voice(lang).colourAsk[ask], lang)
+    }
+  }
+
   const onDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
     const c = ctx()
     const pic = loaded.current
@@ -181,6 +216,7 @@ export function ColourScreen() {
       if (fillRegion(data, pic.regions, region, hexToRgba(COLOR_HEX[color]))) {
         c.putImageData(data, 0, 0)
         audio.sfx('pop')
+        afterTouch(region)
       } else history.current.drop()
     } else {
       e.currentTarget.setPointerCapture(e.pointerId)
@@ -202,7 +238,9 @@ export function ColourScreen() {
   }
 
   const onUp = () => {
+    const st = stroke.current
     stroke.current = null
+    if (st) afterTouch(st.region ?? loaded.current?.main ?? null)
   }
 
   /** Keeps her picture (the gallery image, and the colour layer so she can carry on later). */
@@ -236,6 +274,13 @@ export function ColourScreen() {
     setFinished(true)
     void audio.speakAll([{ text: voice(lang).saved, lang }, ...(fresh.length && settings.rewardsEnabled ? [{ text: voice(lang).sticker, lang }] : [])])
     setTimeout(() => navigate('/studio/gallery'), 1800)
+  }
+
+  /** Another request, on another picture. */
+  const next = async () => {
+    await save().catch(() => undefined)
+    const pick = pickAsk(content.studio.library, pools, picture?.id)
+    navigate(pick ? `/colour/${pick.picture.id}?ask=${pick.color}` : '/colour', { replace: true })
   }
 
   const clear = () => {
@@ -286,8 +331,24 @@ export function ColourScreen() {
           {toolBtn('fill', 'fill', t.studio.fill)}
           {toolBtn('brush', 'brush', t.studio.brush)}
           {toolBtn('eraser', 'eraser', t.studio.eraser)}
+          {ask ? (
+            <IconButton icon="speaker" label={t.colouring.again} onClick={() => void audio.speakAll([{ text: picture.title[lang], lang }, { text: voice(lang).colourAsk[ask], lang }])} data-testid="colour-again" />
+          ) : (
+            <IconButton
+              icon="eye"
+              label={t.colouring.model}
+              aria-pressed={showModel}
+              className={s.colourTool}
+              data-testid="colour-model-toggle"
+              onClick={() => {
+                if (!showModel) void audio.speak(voice(lang).colourModel, lang)
+                setShowModel(!showModel)
+              }}
+            />
+          )}
         </div>
-        <div className={s.board}>
+        <div className={`${s.board} ${s.colourBoard}`}>
+          {showModel && modelUrl && <img className={s.model} src={modelUrl} alt="" draggable={false} data-testid="colour-model" />}
           <div className={`${s.paper} ${s.square}`}>
             <canvas
               ref={canvasRef}
@@ -301,6 +362,7 @@ export function ColourScreen() {
               role="img"
               data-testid="colour-canvas"
               data-ready={linesUrl ? 'true' : 'false'}
+              data-areas={areas}
             />
             {linesUrl && <img className={s.overlay} src={linesUrl} alt="" draggable={false} />}
           </div>
@@ -312,7 +374,7 @@ export function ColourScreen() {
           <button
             key={k}
             type="button"
-            className={`${s.swatch} ${s.bigSwatch}`}
+            className={`${s.swatch} ${s.bigSwatch} ${hint && k === ask ? s.swatchHint : ''}`}
             style={{ background: COLOR_HEX[k] }}
             aria-pressed={color === k}
             aria-label={fmt(t.studio.color, { name: t.colors[k] })}
@@ -321,6 +383,7 @@ export function ColourScreen() {
               // The colour says its own name: she chooses by sight and by ear, not by reading.
               void audio.speak(dict(lang).colors[k], lang)
               setColor(k)
+              if (k === ask) setHint(false)
               if (tool === 'eraser') setTool('fill')
             }}
           />
@@ -337,6 +400,13 @@ export function ColourScreen() {
             <IconButton icon="check" label={t.common.yes} size={44} onClick={clear} data-testid="clear-yes" />
           </div>
         </Dialog>
+      )}
+
+      {won && !finished && (
+        <button type="button" className={s.colourNext} aria-label={t.colouring.next} data-testid="colour-next" onClick={() => void next()}>
+          <Icon name="star" size={34} />
+          <Icon name="next" size={40} />
+        </button>
       )}
 
       {finished && (

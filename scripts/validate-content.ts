@@ -78,6 +78,7 @@ const libraryIds = new Set(bundle.studio.library.map((p) => p.id))
 for (const t of bundle.studio.themes) if (!libraryIds.has(t.picture)) errors.push(`studio.json theme ${t.id}: picture "${t.picture}" is not in the library`)
 for (const p of bundle.studio.library) {
   if (!themeIds.has(p.theme)) errors.push(`studio.json library ${p.id}: unknown theme "${p.theme}"`)
+  if (p.lex && !bundle.lexicon.has(p.lex)) errors.push(`studio.json library ${p.id}: unknown word "${p.lex}"`)
   const file = join(ROOT, 'public', 'assets', 'coloring', 'lib', `${p.id}.svg`)
   if (!existsSync(file)) {
     errors.push(`studio.json library ${p.id}: missing public/assets/coloring/lib/${p.id}.svg`)

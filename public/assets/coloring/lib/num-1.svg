@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Numeral outline from the app font Baloo Bhaijaan 2 (SIL Open Font License 1.1). Each element of #parts is one closed area to colour (data-model = its colour in the model). -->
+  <g id="parts"><path d="M34.8 39.7V22.7L25.5 25.6Q24.1 24.7 22.7 23Q21.3 21.3 21.3 18.4Q21.3 12.8 28.1 10.5L38.6 7H42Q46 7 48.3 9.3Q50.7 11.7 50.7 15.7V64.2Q49.6 64.4 47.7 64.7Q45.8 65 43.6 65Q39 65 36.9 63.4Q34.8 61.8 34.8 57.6Z" fill="#fff" data-part="p1" data-model="#ea5a47" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g id="lines"></g>
+</svg>

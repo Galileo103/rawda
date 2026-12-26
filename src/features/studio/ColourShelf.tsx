@@ -6,7 +6,9 @@ import { Icon } from '../../design/Icon'
 import { Screen, TopBar } from '../../design/ui'
 import { audio } from '../../services/audio/AudioService'
 import { useSpeakOnMount, voice } from '../common'
+import { useLearnedPools } from '../games/useLearned'
 import { libraryUrl } from './library'
+import { pickAsk } from './listen'
 import s from './studio.module.css'
 
 /**
@@ -20,6 +22,7 @@ export function ColourShelf() {
   const { themes, library } = content.studio
   const [themeId, setThemeId] = useState(themes[0]?.id)
   useSpeakOnMount(voice(lang).colourPick, lang)
+  const pools = useLearnedPools()
 
   return (
     <Screen>
@@ -44,8 +47,23 @@ export function ColourShelf() {
         ))}
       </div>
       <div className={s.shelfGrid}>
+        <button
+          type="button"
+          className={`${s.shelfPicture} ${s.shelfListen}`}
+          aria-label={t.colouring.listen}
+          data-testid="picture-listen"
+          onClick={() => {
+            const pick = pickAsk(library, pools, undefined)
+            if (!pick) return
+            void audio.speak(voice(lang).colourListen, lang)
+            navigate(`/colour/${pick.picture.id}?ask=${pick.color}`)
+          }}
+        >
+          <Icon name="speaker" size={64} />
+        </button>
         {library
           .filter((p) => p.theme === themeId)
+          .sort((a, b) => a.level - b.level)
           .map((p) => (
             <button
               key={p.id}
@@ -59,6 +77,9 @@ export function ColourShelf() {
               }}
             >
               <img src={libraryUrl(p.id)} alt="" draggable={false} />
+              <span className={s.shelfLevel} aria-hidden="true">
+                {'●'.repeat(p.level)}
+              </span>
             </button>
           ))}
         <button type="button" className={`${s.shelfPicture} ${s.shelfBlank}`} aria-label={t.studio.blank} data-testid="picture-blank" onClick={() => navigate('/studio')}>

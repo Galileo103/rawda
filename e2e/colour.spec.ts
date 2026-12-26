@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type Page, expect, test } from '@playwright/test'
 
@@ -60,9 +60,9 @@ for (const size of [
     await page.goto('./#/studio')
     await page.getByTestId('studio-colouring').click()
     await expect(page.getByTestId('theme-animals')).toBeVisible()
-    // Four shelves; the first one's six pictures show, plus the blank page.
-    await expect(page.locator('[data-testid^="theme-"]')).toHaveCount(4)
-    await expect(page.locator('[data-testid^="picture-"]')).toHaveCount(7)
+    // Eight shelves; the first one's six pictures show, plus "listen and colour" and the blank page.
+    await expect(page.locator('[data-testid^="theme-"]')).toHaveCount(8)
+    await expect(page.locator('[data-testid^="picture-"]')).toHaveCount(8)
     await shot(page, `${size.name}-shelf`)
 
     await openPicture(page, 'fruit', 'orange')
@@ -170,4 +170,64 @@ test('old drawings from the free studio still open there', async ({ page }) => {
   await page.goto('./#/studio/gallery')
   await page.locator('main img').first().click()
   await expect(page).toHaveURL(/#\/studio\?open=/)
+})
+
+test('colour like the model: the finished picture sits beside the blank one', async ({ page }) => {
+  for (const size of [
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size)
+    if (size.width === 1024) await onboard(page)
+    await openPicture(page, 'animals', 'fish')
+    await expect(page.getByTestId('colour-model')).toHaveCount(0)
+    await page.getByTestId('colour-model-toggle').click()
+    for (const id of ['colour-model', 'colour-canvas', 'colour-white']) await expect(page.getByTestId(id)).toBeInViewport({ ratio: 0.98 })
+    await shot(page, `${size.width}-model`)
+    await page.getByTestId('colour-model-toggle').click()
+    await expect(page.getByTestId('colour-model')).toHaveCount(0)
+  }
+})
+
+test('listen and colour: another colour is asked again kindly, the asked colour is cheered', async ({ page }) => {
+  await onboard(page)
+  await page.goto('./#/colour')
+  await page.getByTestId('picture-listen').click()
+  await expect(page).toHaveURL(/#\/colour\/[\w-]+\?ask=\w+$/)
+
+  await page.goto('./#/colour/orange?ask=green')
+  await expect(canvas(page)).toHaveAttribute('data-ready', 'true')
+  await expect(page.getByTestId('colour-again')).toBeVisible()
+  const fruit = await at(page, 0.5, 0.6)
+  // Red instead of green: her red stays, nothing is marked wrong, and the green button waves.
+  await page.getByTestId('colour-red').click()
+  await page.mouse.click(fruit.x, fruit.y)
+  expect(await pixel(page, 0.5, 0.6)).toEqual([229, 56, 59, 255])
+  await expect(page.getByTestId('colour-green')).toHaveClass(/swatchHint/)
+  await expect(page.getByTestId('colour-next')).toHaveCount(0)
+  await shot(page, 'listen-hint')
+  // Green: Hala cheers and offers another picture.
+  await page.getByTestId('colour-green').click()
+  await page.mouse.click(fruit.x, fruit.y)
+  await expect(page.getByTestId('colour-next')).toBeVisible()
+  await shot(page, 'listen-won')
+  await page.getByTestId('colour-next').click()
+  await expect(page).not.toHaveURL(/colour\/orange/)
+  await expect(page).toHaveURL(/\?ask=\w+$/)
+  await expect(canvas(page)).toHaveAttribute('data-ready', 'true')
+  // The orange she coloured was kept on the way.
+  await page.goto('./#/studio/gallery')
+  await expect(page.locator('main img')).toHaveCount(1)
+})
+
+test('every picture in the library opens, with every one of its areas there to colour', async ({ page }) => {
+  test.setTimeout(240_000)
+  await onboard(page)
+  const studio = (await import('../content/studio.json', { with: { type: 'json' } })).default
+  for (const p of studio.library) {
+    const parts = readFileSync(join('public', 'assets', 'coloring', 'lib', `${p.id}.svg`), 'utf8').match(/data-part=/g)?.length ?? 0
+    await page.goto(`./#/colour/${p.id}`)
+    await expect(canvas(page), p.id).toHaveAttribute('data-ready', 'true')
+    await expect(canvas(page), p.id).toHaveAttribute('data-areas', String(parts))
+  }
 })

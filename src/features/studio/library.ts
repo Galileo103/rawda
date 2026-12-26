@@ -1,5 +1,6 @@
 import { assetUrl } from '../../content/assets'
 import { loadImage } from './canvasTools'
+import { mainRegion } from './listen'
 import { PICTURE_SIZE, partCode, readRegions } from './regions'
 
 /** A saved drawing of a library picture keeps the picture in `pageId` as "lib:<id>". */
@@ -14,8 +15,14 @@ export interface LoadedPicture {
   /** The outlines alone (areas left clear), to lay over the child's colours. */
   lines: HTMLImageElement
   linesUrl: string
+  /** The finished picture in its model colours, to colour like. */
+  modelUrl: string
   /** Which area each canvas pixel belongs to (see readRegions). */
   regions: Uint8Array
+  /** The biggest area: the one "listen and colour" asks for. */
+  main: number
+  /** How many of the picture's areas can actually be touched (one hidden under another would not count). */
+  areas: number
 }
 
 /** Reads a library picture: its outlines, and the map of its areas for tap-to-fill and the brush. */
@@ -29,6 +36,10 @@ export async function loadPicture(pictureId: string): Promise<LoadedPicture> {
   outline.documentElement.setAttribute('height', size)
   for (const el of outline.querySelectorAll('#parts > *')) el.setAttribute('fill', 'none')
   const linesUrl = svgUrl(outline)
+
+  const model = parse()
+  for (const el of model.querySelectorAll('#parts > *')) el.setAttribute('fill', el.getAttribute('data-model') ?? '#fff')
+  const modelUrl = svgUrl(model)
 
   // Each area painted flat in its own colour, bottom first, exactly as the picture stacks them.
   const coded = parse()
@@ -49,5 +60,9 @@ export async function loadPicture(pictureId: string): Promise<LoadedPicture> {
   const g = canvas.getContext('2d', { willReadFrequently: true })
   if (!g) throw new Error('no canvas')
   g.drawImage(codes, 0, 0, PICTURE_SIZE, PICTURE_SIZE)
-  return { lines, linesUrl, regions: readRegions(g.getImageData(0, 0, PICTURE_SIZE, PICTURE_SIZE), parts.length) }
+  const regions = readRegions(g.getImageData(0, 0, PICTURE_SIZE, PICTURE_SIZE), parts.length)
+  const seen = new Set(regions)
+  seen.delete(0)
+  seen.delete(255)
+  return { lines, linesUrl, modelUrl, regions, main: mainRegion(regions), areas: seen.size }
 }

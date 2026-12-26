@@ -334,3 +334,87 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Colouring: the model to copy, "listen and colour", and levels on the shelf. */
+.colourBoard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.model {
+  width: clamp(90px, 18vw, 190px);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  border: 3px solid var(--line);
+}
+
+@media (max-width: 760px), (orientation: portrait) {
+  .colourBoard {
+    flex-direction: column;
+  }
+  .colourBoard .paper.square {
+    width: min(100%, calc(100dvh - 380px));
+  }
+}
+
+.swatchHint {
+  animation: swatch-hint 0.9s ease-in-out infinite;
+}
+
+/* The button stays where it is (a small finger must still hit it); only its glow breathes. */
+@keyframes swatch-hint {
+  50% {
+    box-shadow: 0 0 0 10px var(--sun, #ffd23f), var(--shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatchHint {
+    animation: none;
+    box-shadow: 0 0 0 6px var(--ink), var(--shadow);
+  }
+}
+
+.colourNext {
+  position: fixed;
+  inset-block-end: 110px;
+  inset-inline-end: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.shelfPicture {
+  position: relative;
+}
+
+.shelfLevel {
+  position: absolute;
+  inset-block-end: 4px;
+  inset-inline-end: 10px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--line);
+}
+
+.shelfListen {
+  aspect-ratio: 1;
+  background: var(--leaf);
+  color: #fff;
+  border-color: transparent;
+}
+
+.shelfThemes {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
