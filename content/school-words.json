@@ -1,0 +1,34 @@
+{
+  "note": "The school's own picture word(s) for each letter, in the order the school sheets use them. They are shown first for that letter; the app's other words stay as variety. Keys are the Discover lesson item ids. Add next term's letters here: no code changes needed.",
+  "ar": {
+    "alif": ["lion"],
+    "ba": ["duck", "watermelon"],
+    "ta": ["apple", "crown", "dates"],
+    "tha": ["fox"],
+    "jim": ["camel", "cheese"],
+    "hha": ["whale", "stone"],
+    "kha": ["sheep", "bread"],
+    "dal": ["bear", "chicken"],
+    "dhal": ["corn"],
+    "ra": ["pomegranate", "man"],
+    "zay": ["giraffe"],
+    "sin": ["fish", "turtle"],
+    "shin": ["sun"],
+    "sad": ["rocket"]
+  },
+  "en": {
+    "a": ["apple", "arm"],
+    "b": ["ball", "bear", "bag"],
+    "c": ["car", "cat"],
+    "d": ["dog", "doll"],
+    "e": ["elephant"],
+    "f": ["fish"],
+    "g": ["grapes"],
+    "h": ["hat", "horse", "house"],
+    "i": ["igloo", "icecream"],
+    "j": ["juice", "jam", "jacket"],
+    "k": ["kite", "kangaroo"],
+    "l": ["lemon", "log", "lion"],
+    "m": ["mango", "monkey"]
+  }
+}

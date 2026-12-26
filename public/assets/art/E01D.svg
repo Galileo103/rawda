@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: purple dress (own drawing, OpenMoji-like flat style) -->
+  <path d="M28 10l-12 8 5 9 7-4v8L12 62h48L44 31v-8l7 4 5-9-12-8c-2 5-14 5-16 0z" fill="#7a5cd6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 31h16" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 31l-6 31M42 31l6 31" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

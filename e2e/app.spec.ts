@@ -761,7 +761,7 @@ test('personalized story: the child is the hero, in her or his form', async ({ p
   await onboard(page, 'مريم', 'f')
   await page.goto('./#/stories')
   // Stories starring the child come first.
-  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('مريم وَالْأَلْوَانُ')
+  await expect(page.getByTestId('shelf-others').getByRole('heading', { level: 2 }).nth(1)).toHaveText('مريم وَالْأَلْوَانُ')
   await page.goto('./#/stories/hero-colors?lang=ar&page=1')
   await expect(page.getByText(/مريم تَرَى/)).toBeVisible()
   await expect(page.locator('img[src*="art/E002"]')).toBeVisible()

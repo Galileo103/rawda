@@ -4,6 +4,10 @@ import {
   ActivityZ,
   type Area,
   AreasZ,
+  type HadithData,
+  HadithsZ,
+  type SchoolWords,
+  SchoolWordsZ,
   type LexEntry,
   LexiconZ,
   BreaksZ,
@@ -31,6 +35,10 @@ export interface ContentBundle {
   breaks: MovementBreak[]
   /** Verified Quran data, if present and fully valid (never partially shown). */
   quran: QuranData | undefined
+  /** The school's picture words per letter (already merged into the letter activities). */
+  schoolWords: SchoolWords
+  /** The school's hadiths, if present and valid. */
+  hadiths: HadithData | undefined
   /** Human-readable problems; the affected file/entry is skipped. */
   errors: string[]
 }
@@ -175,7 +183,52 @@ export function parseContent(raw: Record<string, unknown>): ContentBundle {
 
   const breaks = (safe(BreaksZ, get('breaks.json') ?? [], 'breaks.json') ?? []).filter((b) => lexOk(b.lex, 'breaks.json'))
 
-  return { areas, lexicon, activities, stories, rewards, studio, breaks, quran: quran && errors.every((e) => !e.startsWith('quran/')) ? quran : undefined, errors }
+  const schoolRaw = safe(SchoolWordsZ, get('school-words.json') ?? {}, 'school-words.json')
+  const schoolWords: SchoolWords = { ar: {}, en: {} }
+  for (const lang of ['ar', 'en'] as const)
+    for (const [letter, words] of Object.entries(schoolRaw?.[lang] ?? {})) {
+      const known = words.filter((w) => lexOk(w, `school-words.json ${lang}.${letter}`))
+      if (known.length) schoolWords[lang][letter] = known
+    }
+  // After the letter stories were checked against the lessons as written.
+  applySchoolWords(activities, schoolWords)
+
+  const hadithRaw = get('hadiths.json')
+  const hadiths = hadithRaw === undefined ? undefined : safe(HadithsZ, hadithRaw, 'hadiths.json')
+
+  return { areas, lexicon, activities, stories, rewards, studio, breaks, schoolWords, hadiths, quran: quran && errors.every((e) => !e.startsWith('quran/')) ? quran : undefined, errors }
+}
+
+/** A Discover lesson shows at most this many example words. */
+const LESSON_WORDS = 5
+
+/**
+ * Put the school's words first for their letter, in place (the other words stay as variety):
+ * - the letter's Discover lesson shows them first (and so do the game pools built from it);
+ * - "which picture starts with …" items (a letter shown, a picture as the answer, item id = letter id)
+ *   ask for the school's first word.
+ * Driven only by school-words.json, so next term's words need no code change.
+ */
+export function applySchoolWords(activities: Activity[], school: SchoolWords): void {
+  for (const a of activities) {
+    if (a.areaId !== 'letters' || a.langs === 'any') continue
+    const words = school[a.langs]
+    if (a.template === 'lesson') {
+      for (const item of a.items) {
+        const mine = words[item.id]
+        if (mine) item.examples = [...new Set([...mine, ...item.examples])].slice(0, Math.max(LESSON_WORDS, mine.length))
+      }
+    } else if (a.template === 'choice') {
+      for (const item of a.items) {
+        const mine = words[item.id]
+        const first = mine?.[0]
+        // Already one of the school's words for this letter: keep it (and its "B is for ball!" line).
+        if (!mine || !first || item.choices || item.show?.kind !== 'glyph' || item.answer.kind !== 'lex' || mine.includes(item.answer.id)) continue
+        item.answer = { kind: 'lex', id: first }
+        delete item.sayAfter // it named the old word ("B is for ball!")
+      }
+    }
+  }
 }
 
 /** Why a letter story's `letter` link is broken, or undefined when it is fine (or absent). */
@@ -261,6 +314,13 @@ function checkActivity(
     case 'give':
       // `ask` ({ m, f } per language) is optional: without it the neutral `say` is used.
       a.items.forEach((i) => lexOk(i.object, `${path} item ${i.id}`) || problems.push(`${path}: bad object`))
+      break
+    case 'findall':
+      for (const i of a.items) {
+        const where = `${path} item ${i.id}`
+        if (i.show && !visualOk(i.show, where)) problems.push(`${where}: bad prompt visual`)
+        i.things.forEach((t) => visualOk(t.v, where) || problems.push(`${where}: bad thing`))
+      }
       break
     case 'syllables':
       for (const i of a.items) {

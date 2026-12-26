@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: a hand showing 3 fingers (own drawing, OpenMoji-like flat style) -->
+  <rect x="20" y="14" width="8" height="30" rx="4" fill="#fcd9b6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="29" y="10" width="8" height="34" rx="4" fill="#fcd9b6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="38" y="13" width="8" height="31" rx="4" fill="#fcd9b6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="47" y="33" width="8" height="12" rx="4" fill="#fcd9b6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 42h37v10c0 9-7 15-18.5 15S19 61 19 52z" fill="#fcd9b6" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 50c8-3 17-1 20 4" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

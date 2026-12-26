@@ -30,6 +30,9 @@ const visit = (v: Visual | undefined) => {
 for (const e of bundle.lexicon.values()) hexes.add(e.image)
 for (const a of bundle.areas) visit(a.icon)
 for (const r of bundle.rewards) hexes.add(r.hex)
+for (const h of bundle.hadiths?.items ?? []) hexes.add(h.icon)
+// My revision cards and the Hadiths card on the Islamic map.
+for (const h of ['1F392', '1F31F', '1F932']) hexes.add(h)
 for (const s of bundle.studio.stamps) hexes.add(s)
 for (const a of bundle.activities) {
   visit(a.icon)

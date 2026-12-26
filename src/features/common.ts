@@ -3,6 +3,7 @@ import { activityAvailable, activityLang, content, pick, skillsOf } from '../con
 import { spokenTextFrom } from '../content/narration'
 import type { Activity, Area, Visual } from '../content/schemas'
 import { defaultRng, pickOne } from '../domain/rng'
+import { type LearnedMarks, isLearned, lessonMarkKey } from '../domain/learned'
 import type { AreaId, Lang } from '../domain/types'
 import { dict, numeral } from '../i18n'
 import { audio } from '../services/audio/AudioService'
@@ -72,14 +73,16 @@ export function lessonActivities(v: Visibility, areaId?: AreaId): Activity[] {
   return playableActivities(v, areaId).filter((a) => a.template === 'lesson')
 }
 
-/** Skills introduced by the Discover lessons the child has taken. */
-export function introducedSkills(taken: ReadonlyMap<string, ReadonlySet<string>>): Set<string> {
+/**
+ * Skills the child has learned: those of the Discover lessons taken, corrected by the parent's
+ * marks (a letter or number the parent marked counts without its lesson; one they unmarked never does).
+ */
+export function introducedSkills(taken: ReadonlyMap<string, ReadonlySet<string>>, marks?: LearnedMarks): Set<string> {
   const out = new Set<string>()
   for (const a of content.activities) {
     if (a.template !== 'lesson') continue
     const done = taken.get(a.id)
-    if (!done) continue
-    for (const item of a.items) if (done.has(item.id)) item.teaches.forEach((s) => out.add(s))
+    for (const item of a.items) if (isLearned(marks, lessonMarkKey(a.id, item.id), !!done?.has(item.id))) item.teaches.forEach((s) => out.add(s))
   }
   return out
 }

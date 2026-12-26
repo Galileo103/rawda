@@ -9,6 +9,8 @@ import { ParentArea } from '../features/parent/ParentArea'
 import { QuranScreen } from '../features/quran/QuranScreen'
 import { SurahScreen } from '../features/quran/SurahScreen'
 import { RememberScreen } from '../features/remember/RememberScreen'
+import { HadithScreen } from '../features/school/HadithScreen'
+import { RevisionScreen } from '../features/school/RevisionScreen'
 import { RewardsScreen } from '../features/rewards/RewardsScreen'
 import { LetterStories } from '../features/stories/LetterStories'
 import { StoryLibrary } from '../features/stories/StoryLibrary'
@@ -48,6 +50,9 @@ export function App() {
               <Route path="/write/:entryId" element={<WritingScreen />} />
               <Route path="/rewards" element={<RewardsScreen />} />
               <Route path="/remember" element={<RememberScreen />} />
+              <Route path="/revision" element={<RevisionScreen />} />
+              <Route path="/revision/:mode" element={<RevisionScreen />} />
+              <Route path="/hadith" element={<HadithScreen />} />
               <Route path="/quran" element={<QuranScreen />} />
               <Route path="/quran/:number" element={<SurahScreen />} />
               <Route path="/games" element={<GamesHub />} />

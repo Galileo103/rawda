@@ -57,7 +57,23 @@ export const ChoiceItemZ = z.object({
   /** Explicit options (must include the answer). Otherwise distractors come from the activity's other answers. */
   choices: z.array(VisualZ).min(2).max(6).optional(),
   sayAfter: LocalizedZ.optional(),
+  /** "Colour the correct picture": the options start uncoloured, and the right one fills with colour when tapped. */
+  paint: z.boolean().optional(),
 })
+/**
+ * "Circle every one": tap all the things marked `yes` (every ب among many letters, every red picture).
+ * The same visual may appear more than once.
+ */
+export const FindAllItemZ = z
+  .object({
+    ...ItemBase,
+    /** What to look for, shown above the grid (the letter, the colour). */
+    show: VisualZ.optional(),
+    things: z.array(z.object({ v: VisualZ, yes: z.boolean().default(false) })).min(3).max(16),
+  })
+  .refine((i) => i.things.some((t) => t.yes), 'a find-all item needs at least one thing to find')
+  .refine((i) => i.things.some((t) => !t.yes), 'a find-all item needs at least one thing that is not it')
+export type FindAllItem = z.infer<typeof FindAllItemZ>
 /**
  * Count objects. `layout: "dice"` places 1–6 objects in dice positions (quick look, no
  * tap-to-count); with `flashMs` they show that long, then hide under a soft card.
@@ -189,6 +205,7 @@ export const ActivityZ = z.discriminatedUnion('template', [
   z.object({ ...ActivityBase, template: z.literal('speak'), items: z.array(SpeakItemZ).min(1) }),
   z.object({ ...ActivityBase, template: z.literal('give'), items: z.array(GiveItemZ).min(1) }),
   z.object({ ...ActivityBase, template: z.literal('syllables'), items: z.array(SyllablesItemZ).min(1) }),
+  z.object({ ...ActivityBase, template: z.literal('findall'), items: z.array(FindAllItemZ).min(1) }),
 ])
 export type Activity = z.infer<typeof ActivityZ>
 export type TemplateId = Activity['template']
@@ -333,6 +350,42 @@ export const QuranZ = z.object({
 })
 export type QuranData = z.infer<typeof QuranZ>
 export type Surah = QuranData['surahs'][number]
+
+/**
+ * The school's own picture words per letter (content/school-words.json): Discover lesson item id →
+ * lexicon ids, in the school's order. Shown first for that letter; the app's other words stay.
+ */
+export const SchoolWordsZ = z.object({
+  note: z.string().optional(),
+  ar: z.record(Id, z.array(Id).min(1)).default({}),
+  en: z.record(Id, z.array(Id).min(1)).default({}),
+})
+export type SchoolWords = Pick<z.infer<typeof SchoolWordsZ>, 'ar' | 'en'>
+
+/**
+ * Hadiths the school teaches (content/hadiths.json). `text` and `intro` are copied character for
+ * character from the school's sheet and never edited by hand. `audio` (a path under public/assets)
+ * is only ever an openly licensed human recording; without it the card has no play buttons.
+ */
+export const HadithsZ = z.object({
+  source: z.string().min(1),
+  /** The school's own line before a hadith ("قال رسول الله صلى الله عليه وسلم :"). */
+  intro: z.string().min(1),
+  items: z
+    .array(
+      z.object({
+        id: Id,
+        value: z.object({ ar: z.string().min(1), en: z.string().min(1) }),
+        text: z.string().min(1),
+        icon: Hex,
+        audio: z.string().min(1).optional(),
+        audioSource: z.string().min(1).optional(),
+      }),
+    )
+    .min(1),
+})
+export type HadithData = z.infer<typeof HadithsZ>
+export type Hadith = HadithData['items'][number]
 
 /** Short movement / calm breaks offered every few activities (healthy screen habits). */
 export const BreaksZ = z.array(z.object({ id: Id, lex: Id, say: z.object({ ar: z.string().min(1), en: z.string().min(1) }) }))

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: red hoodie (own drawing, OpenMoji-like flat style) -->
+  <path d="M26 14c0-6 20-6 20 0l4 6 12 8-5 12-7-3v25H22V37l-7 3-5-12 12-8z" fill="#e5484d" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27 16c2 8 16 8 18 0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 22v40M30 46h-0M28 46h16v8H28z" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M33 22v8M39 22v8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

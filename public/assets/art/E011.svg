@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: jam jar (own drawing, OpenMoji-like flat style) -->
+  <rect x="17" y="24" width="38" height="38" rx="8" fill="#e5484d" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="23" y="36" width="26" height="16" rx="3" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 39.5c-3 0-5 2.2-5 4.8 0 3 2.300 5.2 5 5.2s5-2.2 5-5.2c0-2.6-2-4.8-5-4.8z" fill="#e5484d" stroke="#000" stroke-width="1.5"/>
+  <path d="M33.5 39.8 36 38l2.5 1.8" fill="#5cc46a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M14 17q5.5-4 11 0t11 0 11 0 11 0v7H14z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.5 17.5v6M30.5 17.5v6M41.5 17.5v6M52.5 17.5v6M14 20.5h44" fill="none" stroke="#e5484d" stroke-width="1.5"/>
+  <rect x="18" y="10" width="36" height="6" rx="2" fill="#f2b45a" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

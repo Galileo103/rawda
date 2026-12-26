@@ -48,7 +48,9 @@ export function ChoiceTemplate({ item, pool, lang, hintLevel, locked, onCorrect,
           const k = keys[i] as string
           if (hidden.has(k)) return null
           const isAnswer = k === answerKey
-          const cls = [s.choice, tried.has(k) ? s.wrong : '', solved && isAnswer ? s.correct : '', !solved && isAnswer && hintLevel >= 3 ? s.demo : ''].join(' ')
+          // "Colour the correct picture": every picture waits uncoloured; the right one fills with colour.
+          const paint = item.paint ? (solved && isAnswer ? s.painted : s.unpainted) : ''
+          const cls = [s.choice, paint, tried.has(k) ? s.wrong : '', solved && isAnswer ? s.correct : '', !solved && isAnswer && hintLevel >= 3 ? s.demo : ''].join(' ')
           const text = visualText(v, lang)
           return (
             <button

@@ -8,14 +8,15 @@ import { audio } from '../../services/audio/AudioService'
 import { PICTURE } from '../welcome/ChildForm'
 import { AboutTab } from './AboutTab'
 import { DataTab } from './DataTab'
+import { LearnedTab } from './LearnedTab'
 import { ParentGate } from './ParentGate'
 import { ProgressTab } from './ProgressTab'
 import { SettingsTab, SubjectsTab } from './SettingsTab'
 import s from './parent.module.css'
 
-const TABS = ['progress', 'settings', 'subjects', 'data', 'about'] as const
+const TABS = ['progress', 'learned', 'settings', 'subjects', 'data', 'about'] as const
 type Tab = (typeof TABS)[number]
-const TAB_ICON: Record<Tab, IconName> = { progress: 'chart', settings: 'settings', subjects: 'book', data: 'save', about: 'shield' }
+const TAB_ICON: Record<Tab, IconName> = { progress: 'chart', learned: 'check', settings: 'settings', subjects: 'book', data: 'save', about: 'shield' }
 
 // Unlock lives in memory only: a reload, or 10 minutes, re-locks the parent area.
 const UNLOCK_MS = 10 * 60 * 1000
@@ -109,6 +110,7 @@ export function ParentArea() {
         </div>
         <div id="parent-panel" role="tabpanel" aria-labelledby={`ptab-${tab}`} className={s.panelBody}>
           {tab === 'progress' && <ProgressTab />}
+          {tab === 'learned' && <LearnedTab />}
           {tab === 'settings' && <SettingsTab />}
           {tab === 'subjects' && <SubjectsTab />}
           {tab === 'data' && <DataTab />}

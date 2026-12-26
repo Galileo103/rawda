@@ -24,10 +24,15 @@ interface Option {
 
 const areaOf = (c: ReviewCard): AreaId => (c.kind === 'letter' ? 'letters' : c.kind === 'number' ? 'numbers' : 'colors-shapes')
 
-/** The card's question, and two other options of the same kind. */
-function deal(card: ReviewCard, lang: Lang, d: Dict): { question: string; answer: string; options: Option[] } {
+/** The card's question, and two other options of the same kind: learned ones first, others only to fill up. */
+function deal(card: ReviewCard, lang: Lang, d: Dict, learned: ReadonlySet<string>): { question: string; answer: string; options: Option[] } {
   const rng = defaultRng
-  const others = <T,>(all: readonly T[], not: T) => shuffle(all.filter((x) => x !== not), rng).slice(0, 2)
+  const isLearnt = (x: unknown) =>
+    learned.has(card.kind === 'letter' ? `${lang}.letter.${(x as { id: string }).id}` : card.kind === 'number' ? `num.count.${x as number}` : `${card.kind}.${x as string}`)
+  const others = <T,>(all: readonly T[], not: T) => {
+    const rest = shuffle(all.filter((x) => x !== not), rng)
+    return [...rest.filter(isLearnt), ...rest.filter((x) => !isLearnt(x))].slice(0, 2)
+  }
   switch (card.kind) {
     case 'letter': {
       const letters = lettersFor(lang)
@@ -130,7 +135,7 @@ export function RememberScreen() {
   const show = (k: number) => {
     const c = deck?.[k]
     if (!c) return
-    const dl = deal(c.card, lang, d)
+    const dl = deal(c.card, lang, d, review?.learned ?? new Set())
     setDealt(dl)
     setI(k)
     setHint(false)

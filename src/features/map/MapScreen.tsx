@@ -150,6 +150,12 @@ export function MapScreen() {
           </span>
         </button>
       )}
+      {area.id === 'islamic' && content.hadiths && (
+        <button type="button" className={s.quranCard} onClick={() => navigate('/hadith')} data-testid="hadith-card">
+          <Visual v={{ kind: 'img', hex: '1F932' }} lang={lang} size={72} />
+          <span className={s.hadithTitle}>{t.school.hadith.title}</span>
+        </button>
+      )}
       {acts.length === 0 && !(area.id === 'islamic' && content.quran) && <p>{t.map.empty}</p>}
 
       {acts.length > 0 && (

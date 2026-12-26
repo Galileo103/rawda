@@ -1,0 +1,17 @@
+{
+  "id": "clothes-colors",
+  "areaId": "colors-shapes",
+  "template": "match",
+  "langs": "any",
+  "level": 2,
+  "order": 2.7,
+  "sessionLength": 3,
+  "icon": { "kind": "lex", "id": "shirt" },
+  "title": { "ar": "مَلَابِسُ وَأَلْوَانٌ", "en": "Clothes and colours" },
+  "intro": { "ar": "لِكُلِّ قِطْعَةِ مَلَابِسَ لَوْنٌ. هَيَّا نُوَصِّلُهَا بِلَوْنِهَا!", "en": "Every piece of clothing has a colour. Let's match them!" },
+  "items": [
+    { "id": "clothes-1", "skill": "color.red", "difficulty": 1, "say": { "ar": "هَيَّا نُوَصِّلُ كُلَّ قِطْعَةِ مَلَابِسَ بِلَوْنِهَا.", "en": "Match each piece of clothing to its colour." }, "pairs": [{ "a": { "kind": "lex", "id": "jacket" }, "b": { "kind": "color", "color": "red" }}, { "a": { "kind": "lex", "id": "shirt" }, "b": { "kind": "color", "color": "yellow" }}, { "a": { "kind": "lex", "id": "skirt" }, "b": { "kind": "color", "color": "green" }}]},
+    { "id": "clothes-2", "skill": "color.blue", "difficulty": 2, "say": { "ar": "هَيَّا نُوَصِّلُ كُلَّ قِطْعَةِ مَلَابِسَ بِلَوْنِهَا.", "en": "Match each piece of clothing to its colour." }, "pairs": [{ "a": { "kind": "lex", "id": "trousers" }, "b": { "kind": "color", "color": "blue" }}, { "a": { "kind": "lex", "id": "purple-dress" }, "b": { "kind": "color", "color": "purple" }}, { "a": { "kind": "lex", "id": "shorts" }, "b": { "kind": "color", "color": "orange" }}, { "a": { "kind": "lex", "id": "socks" }, "b": { "kind": "color", "color": "pink" }}]},
+    { "id": "clothes-3", "skill": "color.yellow", "difficulty": 2, "say": { "ar": "هَيَّا نُوَصِّلُ كُلَّ قِطْعَةِ مَلَابِسَ بِلَوْنِهَا.", "en": "Match each piece of clothing to its colour." }, "pairs": [{ "a": { "kind": "lex", "id": "socks" }, "b": { "kind": "color", "color": "pink" }}, { "a": { "kind": "lex", "id": "jacket" }, "b": { "kind": "color", "color": "red" }}, { "a": { "kind": "lex", "id": "trousers" }, "b": { "kind": "color", "color": "blue" }}, { "a": { "kind": "lex", "id": "shirt" }, "b": { "kind": "color", "color": "yellow" }}]}
+  ]
+}

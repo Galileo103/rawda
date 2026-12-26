@@ -611,3 +611,12 @@
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
+
+/* My revision entry: the same card in teal. */
+.continue.revision {
+  background: linear-gradient(135deg, var(--teal), #3fb8a8);
+  box-shadow: 0 8px 0 #0c5f58;
+}
+.revision .continuePlay {
+  color: var(--teal);
+}

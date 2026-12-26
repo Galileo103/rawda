@@ -366,3 +366,9 @@
   box-shadow: 0 0 0 10px rgba(255, 200, 61, 0.3);
   animation: glow 1.8s ease-in-out infinite;
 }
+
+.hadithTitle {
+  font-size: clamp(1.6rem, 4.4vw, 2.2rem);
+  font-weight: 800;
+  color: var(--teal);
+}

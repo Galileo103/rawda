@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useApp } from '../../app/AppState'
 import { lessonStoryOffer } from '../../content/letterStories'
 import { activityAvailable, activityById, activityLang, content } from '../../content/loader'
-import type { Activity, AnyItem, ChoiceItem, CountItem, MatchItem, LessonItem, MemoryItem, MovementBreak, Reward, SequenceItem, SortItem, SpeakItem, SyllablesItem, TraceItem } from '../../content/schemas'
+import type { Activity, AnyItem, ChoiceItem, CountItem, FindAllItem, MatchItem, LessonItem, MemoryItem, MovementBreak, Reward, SequenceItem, SortItem, SpeakItem, SyllablesItem, TraceItem } from '../../content/schemas'
 import { Mascot, type MascotMood } from '../../design/Mascot'
 import { Button, IconButton, Screen, SpeechBubble } from '../../design/ui'
 import { Visual } from '../../design/Visual'
@@ -13,7 +13,7 @@ import { recommendNext } from '../../domain/recommend'
 import { defaultRng, pickOne } from '../../domain/rng'
 import { Icon } from '../../design/Icon'
 import { countFinishedActivity, isBreakDue } from './sessionStats'
-import type { Lang } from '../../domain/types'
+import type { AreaId, Lang } from '../../domain/types'
 import { fmt } from '../../i18n'
 import { audio } from '../../services/audio/AudioService'
 import { getLevelState, getMasteryMap, recordCompletion, recordItemResult, takenLessonItems } from '../../services/repos/progress'
@@ -24,6 +24,7 @@ import { CompletionView } from './CompletionView'
 import { itemSay } from './itemSay'
 import { praiseLine } from './praise'
 import { ChoiceTemplate } from './templates/ChoiceTemplate'
+import { FindAllTemplate } from './templates/FindAllTemplate'
 import { CountTemplate } from './templates/CountTemplate'
 import { MatchTemplate } from './templates/MatchTemplate'
 import { MemoryTemplate } from './templates/MemoryTemplate'
@@ -71,11 +72,15 @@ interface DoneInfo {
   movementBreak?: MovementBreak
 }
 
+/** Questions made on the spot (My revision): asked exactly as given, each with its own template. */
+export type FixedTask = ({ template: 'choice'; item: ChoiceItem } | { template: 'findall'; item: FindAllItem }) & { /** The learning area this one question belongs to (default: the activity's). */ areaId?: AreaId }
+
 /**
  * One play-through: intro → tasks (one at a time) → celebration.
  * Each finished task is saved immediately, so leaving early never loses progress.
+ * With `fixed`, the tasks are the ones given (no adaptive picking) and ✕ leads to `exitTo`.
  */
-function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosenItem?: string; onAgain: () => void }) {
+export function Session({ activity, chosenItem, onAgain, fixed, exitTo }: { activity: Activity; chosenItem?: string; onAgain: () => void; fixed?: readonly FixedTask[]; exitTo?: string }) {
   const { settings, t, langs, usage, age, profile } = useApp()
   const navigate = useNavigate()
   const lang: Lang = activityLang(activity, settings.practiceLang)
@@ -130,13 +135,15 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
       const [mastery, levelState, taken] = await Promise.all([getMasteryMap(), getLevelState(activity.areaId, lang), takenLessonItems(lessons.map((l) => l.id))])
       const level = effectiveLevel(levelState, settings.areaDifficulty[activity.areaId] ?? 'auto')
       const chosen = chosenItem ? activity.items.find((i) => i.id === chosenItem) : undefined
-      const picked = chosen
+      const picked = fixed
+        ? fixed.map((f) => f.item as AnyItem)
+        : chosen
         ? [chosen as AnyItem]
         : activity.template === 'lesson'
           ? // Discover: the next new concept, in curriculum order.
             pickLessonItems<AnyItem>(activity.items, taken.get(activity.id) ?? new Set(), activity.sessionLength, level)
           : // Practice: focus on what Discover lessons already introduced.
-            pickSessionItems<AnyItem>(activity.items, { lang, level, mastery, now: Date.now(), count: Math.min(activity.sessionLength, age.sessionCap), rng: defaultRng, focusSkills: introducedSkills(taken) })
+            pickSessionItems<AnyItem>(activity.items, { lang, level, mastery, now: Date.now(), count: Math.min(activity.sessionLength, age.sessionCap), rng: defaultRng, focusSkills: introducedSkills(taken, settings.learnedMarks) })
       if (cancelled) return
       setItems(picked)
       setPhase('intro')
@@ -253,7 +260,7 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
         activityId: activity.id,
         itemId: item.id,
         skill: item.skill,
-        areaId: activity.areaId,
+        areaId: fixed?.[index]?.areaId ?? activity.areaId,
         lang,
         firstTry,
         misses,
@@ -271,7 +278,7 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
         else void finish()
       })
     },
-    [item, locked, misses, helps, activity, lang, v, index, items.length, finish, parentReads, flyStar],
+    [item, locked, misses, helps, activity, lang, v, index, items.length, finish, parentReads, flyStar, fixed],
   )
 
   const onWrong = useCallback(() => {
@@ -299,7 +306,7 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
 
   const exit = () => {
     audio.stop()
-    navigate(`/map/${activity.areaId}`)
+    navigate(exitTo ?? `/map/${activity.areaId}`)
   }
   // Accidental taps are common at 3–4: during play, ✕ asks first (two big picture buttons).
   const askExit = () => {
@@ -324,7 +331,7 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
           movementBreak={done.movementBreak}
           lang={lang}
           resting={usage.limitReached}
-          hasNext={!!done.nextId}
+          hasNext={!fixed && !!done.nextId}
           onAgain={onAgain}
           onNext={() => done.nextId && navigate(`/play/${done.nextId}`)}
           onHome={() => navigate('/home')}
@@ -398,7 +405,7 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
 
       {phase === 'play' && item && (
         <div className={[s.taskArea, nudging ? s.nudging : ''].join(' ')} onPointerDownCapture={touch} onKeyDownCapture={() => touch()}>
-          <TaskView key={`${index}-${item.id}`} activity={activity} item={item} pool={pool} {...props} />
+          <TaskView key={`${index}-${item.id}`} template={fixed?.[index]?.template ?? activity.template} item={item} pool={pool} {...props} />
         </div>
       )}
 
@@ -435,8 +442,8 @@ function Session({ activity, chosenItem, onAgain }: { activity: Activity; chosen
   )
 }
 
-function TaskView({ activity, item, pool, ...props }: { activity: Activity; item: AnyItem; pool: ChoiceItem['answer'][] } & Omit<Parameters<typeof ChoiceTemplate>[0], 'item' | 'pool'>) {
-  switch (activity.template) {
+function TaskView({ template, item, pool, ...props }: { template: Activity['template']; item: AnyItem; pool: ChoiceItem['answer'][] } & Omit<Parameters<typeof ChoiceTemplate>[0], 'item' | 'pool'>) {
+  switch (template) {
     case 'choice':
       return <ChoiceTemplate item={item as ChoiceItem} pool={pool} {...props} />
     case 'count':
@@ -459,5 +466,7 @@ function TaskView({ activity, item, pool, ...props }: { activity: Activity; item
       return <SyllablesTemplate item={item as SyllablesItem} {...props} />
     case 'give':
       return <GiveTemplate item={item as GiveItem} {...props} />
+    case 'findall':
+      return <FindAllTemplate item={item as FindAllItem} {...props} />
   }
 }

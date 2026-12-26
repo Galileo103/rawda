@@ -179,6 +179,27 @@ export function HomeScreen() {
           </button>
         )}
 
+        <button
+          type="button"
+          className={[s.continue, s.revision].join(' ')}
+          onClick={() => {
+            audio.sfx('tap')
+            navigate('/revision')
+          }}
+          data-testid="my-revision"
+        >
+          <span className={s.continueIcon} aria-hidden="true">
+            <OpenMoji hex="1F392" alt="" size={64} />
+          </span>
+          <span className={s.continueText}>
+            <span className={s.continueLabel}>{t.school.sub}</span>
+            <span className={s.continueTitle}>{t.school.title}</span>
+          </span>
+          <span className={s.continuePlay} aria-hidden="true">
+            <Icon name="play" size={34} />
+          </span>
+        </button>
+
         {playGames.length > 0 && (
           <button
             type="button"

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: doll (own drawing, OpenMoji-like flat style) -->
+  <path d="M29 55v10M43 55v10" fill="none" stroke="#f6c9a0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M26 66h6M40 66h6" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 36 15 46M45 36l12 10" fill="none" stroke="#f6c9a0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M28 31h16l9 26H19z" fill="#f27bb0" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31 31h10l-5 6z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M21 26c-6-2-7-14 0-17 3-6 27-6 30 0 7 3 6 15 0 17z" fill="#8a5a2b" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36" cy="20" r="11" fill="#f6c9a0" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25 18c2-7 20-7 22 0-6-1-9-3-11-5-2 2-5 4-11 5z" fill="#8a5a2b" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="21" r="1.5" /><circle cx="40" cy="21" r="1.5"/>
+  <path d="M33 25.5q3 2.5 6 0" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M47 8l6-3v8z M47 8l-4-4" fill="#e5484d" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

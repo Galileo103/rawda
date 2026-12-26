@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: igloo (own drawing, OpenMoji-like flat style) -->
+  <path d="M8 56c0-18 12.5-32 28-32s28 14 28 32z" fill="#d9f0fb" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 44h48M9.5 50h13M30 50h-7.5M49.5 50h13M17 36h38M24 28.5h24" fill="none" stroke="#7fb9d6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M28 44v-8M44 44v-8M36 36v-7.5M20 50v-6M52 50v-6" fill="none" stroke="#7fb9d6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M27 56V47a9 9 0 0 1 18 0v9z" fill="#5b6b7a" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M4 56h64" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

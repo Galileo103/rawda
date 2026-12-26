@@ -3,6 +3,7 @@ import type { Lang } from '../domain/types'
 import type { Dict, RawDict } from '../i18n'
 import { funGameLines } from './funGames'
 import { gameLines } from './games'
+import { revisionLines } from './revision'
 import { writingLines } from './writing'
 import type { ContentBundle } from './parse'
 import { lessonCountLine, lessonExampleLine, lessonExamplesLine, lessonTraceLine } from './lessonLines'
@@ -74,6 +75,7 @@ export function collectNarration(bundle: ContentBundle, dicts: Record<Lang, RawD
     for (const line of gameLines(lang, d)) add(lang, line)
     for (const line of funGameLines(lang, d, bundle.lexicon, bundle.activities)) add(lang, line)
     for (const line of writingLines(lang, d)) add(lang, line)
+    for (const line of revisionLines(lang, d, bundle.lexicon, bundle.activities)) add(lang, line)
 
     for (const a of bundle.activities) {
       if (a.langs !== 'any' && a.langs !== lang) continue

@@ -1,0 +1,60 @@
+{
+  "source": "School sheet \"احاديث يدرسها الطفل\" (first term). Text and the line before it are copied character for character, including spelling and the absence of tashkeel. Never edit by hand; never add a generated voice.",
+  "intro": "قال رسول الله صلى الله عليه وسلم :",
+  "items": [
+    {
+      "id": "cleanliness",
+      "value": {
+        "ar": "النظافة",
+        "en": "Cleanliness"
+      },
+      "text": "إن الله جميل يحب الجمال.",
+      "icon": "1F9FC"
+    },
+    {
+      "id": "kindness-to-animals",
+      "value": {
+        "ar": "الرفق بالحيوان",
+        "en": "Kindness to animals"
+      },
+      "text": "من لا يرحم لا يرحم.",
+      "icon": "1F431"
+    },
+    {
+      "id": "good-manners",
+      "value": {
+        "ar": "حسن الخلق",
+        "en": "Good manners"
+      },
+      "text": "وخالق الناس بخلق حسن.",
+      "icon": "1F91D"
+    },
+    {
+      "id": "honesty",
+      "value": {
+        "ar": "الصدق وعدم الكذب",
+        "en": "Honesty"
+      },
+      "text": "الصدق يهدي إلى البر.",
+      "icon": "1F49B"
+    },
+    {
+      "id": "greeting",
+      "value": {
+        "ar": "آداب السلام",
+        "en": "Greeting others"
+      },
+      "text": "افشوا السلام بينكم.",
+      "icon": "1F44B"
+    },
+    {
+      "id": "guarding-the-tongue",
+      "value": {
+        "ar": "حفظ اللسان",
+        "en": "Guarding the tongue"
+      },
+      "text": "احفظ عليك لسانك.",
+      "icon": "1F92B"
+    }
+  ]
+}

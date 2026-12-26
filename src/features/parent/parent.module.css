@@ -791,3 +791,103 @@
     gap: 8px;
   }
 }
+
+/* ---- "Learned": what revision and tests ask about ---- */
+.learnedPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.learnedHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.learnedHead h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.learnedCount {
+  flex: 1;
+  color: var(--ink-soft, #5b5470);
+}
+
+.linkBtn {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.learnedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.learnedList {
+  display: grid;
+  gap: 8px;
+}
+
+.learnedCell {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft, #5b5470);
+  font: inherit;
+  cursor: pointer;
+}
+
+.learnedWide {
+  place-items: start;
+  padding: 12px 14px;
+  text-align: start;
+}
+
+.learnedFace {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.learnedWide .learnedFace {
+  font-size: 1.15rem;
+}
+
+.learnedOn {
+  border-color: var(--success);
+  background: var(--leaf-soft);
+  color: var(--ink);
+}
+
+.learnedDots {
+  display: flex;
+  gap: 3px;
+}
+
+.learnedDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dotOk {
+  background: var(--success);
+}
+
+.dotTry {
+  background: var(--sun);
+}

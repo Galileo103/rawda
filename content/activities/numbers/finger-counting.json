@@ -1,0 +1,19 @@
+{
+  "id": "finger-counting",
+  "areaId": "numbers",
+  "template": "choice",
+  "langs": "any",
+  "level": 1,
+  "order": 1.2,
+  "sessionLength": 5,
+  "icon": { "kind": "img", "hex": "E016" },
+  "title": { "ar": "نَعُدُّ عَلَى الْأَصَابِعِ", "en": "Finger counting" },
+  "intro": { "ar": "هَيَّا نَعُدُّ الْأَصَابِعَ، ثُمَّ نَخْتَارُ الرَّقْمَ!", "en": "Let's count the fingers, then pick the number!" },
+  "items": [
+    { "id": "fingers-1", "skill": "num.count.1", "difficulty": 1, "say": { "ar": "كَمْ إِصْبَعًا؟", "en": "How many fingers?" }, "show": { "kind": "img", "hex": "E014" }, "answer": { "kind": "numeral", "value": 1 }, "choices": [{ "kind": "numeral", "value": 1 }, { "kind": "numeral", "value": 2 }, { "kind": "numeral", "value": 3 }]},
+    { "id": "fingers-2", "skill": "num.count.2", "difficulty": 1, "say": { "ar": "كَمْ إِصْبَعًا؟", "en": "How many fingers?" }, "show": { "kind": "img", "hex": "E015" }, "answer": { "kind": "numeral", "value": 2 }, "choices": [{ "kind": "numeral", "value": 2 }, { "kind": "numeral", "value": 1 }, { "kind": "numeral", "value": 3 }]},
+    { "id": "fingers-3", "skill": "num.count.3", "difficulty": 1, "say": { "ar": "كَمْ إِصْبَعًا؟", "en": "How many fingers?" }, "show": { "kind": "img", "hex": "E016" }, "answer": { "kind": "numeral", "value": 3 }, "choices": [{ "kind": "numeral", "value": 3 }, { "kind": "numeral", "value": 2 }, { "kind": "numeral", "value": 4 }]},
+    { "id": "fingers-4", "skill": "num.count.4", "difficulty": 2, "say": { "ar": "كَمْ إِصْبَعًا؟", "en": "How many fingers?" }, "show": { "kind": "img", "hex": "E017" }, "answer": { "kind": "numeral", "value": 4 }, "choices": [{ "kind": "numeral", "value": 4 }, { "kind": "numeral", "value": 3 }, { "kind": "numeral", "value": 5 }]},
+    { "id": "fingers-5", "skill": "num.count.5", "difficulty": 2, "say": { "ar": "كَمْ إِصْبَعًا؟", "en": "How many fingers?" }, "show": { "kind": "img", "hex": "E018" }, "answer": { "kind": "numeral", "value": 5 }, "choices": [{ "kind": "numeral", "value": 5 }, { "kind": "numeral", "value": 4 }, { "kind": "numeral", "value": 3 }]}
+  ]
+}

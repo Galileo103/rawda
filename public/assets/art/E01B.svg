@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: green skirt (own drawing, OpenMoji-like flat style) -->
+  <path d="M24 20h24l12 40H12z" fill="#3f9d33" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="12" width="28" height="9" rx="2" fill="#3f9d33" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 21l-6 39M36 21v39M42 21l6 39" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

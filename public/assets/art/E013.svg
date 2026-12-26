@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda: dates on a plate (own drawing, OpenMoji-like flat style) -->
+  <ellipse cx="36" cy="50" rx="30" ry="9" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="36" cy="49" rx="20" ry="5" fill="#e9eef2"/>
+  <g transform="rotate(-12 24 44)"><ellipse cx="24" cy="44" rx="10" ry="6" fill="#8a4b22" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 43q6-3 12 0" fill="none" stroke="#c98a4b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <g transform="rotate(14 47 44)"><ellipse cx="47" cy="44" rx="10" ry="6" fill="#8a4b22" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 43q6-3 12 0" fill="none" stroke="#c98a4b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <g transform="rotate(0 36 47)"><ellipse cx="36" cy="47" rx="10" ry="6" fill="#8a4b22" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 46q6-3 12 0" fill="none" stroke="#c98a4b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <g transform="rotate(-6 35 35)"><ellipse cx="35" cy="35" rx="10" ry="6" fill="#8a4b22" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M29 34q6-3 12 0" fill="none" stroke="#c98a4b" stroke-width="1.5" stroke-linecap="round"/></g>
+</svg>

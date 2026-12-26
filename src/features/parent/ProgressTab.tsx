@@ -226,7 +226,7 @@ export function ProgressTab() {
                 {data.completions.slice(0, 15).map((c) => (
                   <tr key={c.id}>
                     <td>{fmtDate.format(c.ts)}</td>
-                    <td dir="auto">{pick(activityById(c.activityId)?.title, ui) || gameTitle(c.activityId, t) || (c.activityId === REMEMBER_ACTIVITY ? t.games.remember : c.activityId)}</td>
+                    <td dir="auto">{pick(activityById(c.activityId)?.title, ui) || gameTitle(c.activityId, t) || (c.activityId === REMEMBER_ACTIVITY ? t.games.remember : c.activityId === 'revision' ? `${t.school.title} · ${t.school.short}` : c.activityId === 'test' ? `${t.school.title} · ${t.school.test}` : c.activityId)}</td>
                     <td>{c.lang === 'ar' ? t.common.arabic : t.common.english}</td>
                     <td>
                       <Icon name="star" size={16} className={s.starIcon} /> {c.stars}

@@ -95,6 +95,8 @@ const SAME_MEANING: readonly (readonly string[])[] = [
   ['milk', 'milk-jug'],
   ['boat', 'sailboat'],
   ['pigeon', 'dove'],
+  ['rock', 'stone'],
+  ['coat', 'jacket'],
 ]
 /** True when calling picture `a` by word `b` would be a true claim (same English name, a listed synonym, or a category word over one of its members). */
 export function sameMeaning(a: LexEntry, b: LexEntry): boolean {

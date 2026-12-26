@@ -32,6 +32,11 @@ export interface SettingsRow {
   quranReciter?: string
   /** Quran: a quiet pause after each ayah, as long as the ayah, for the child to repeat it. */
   quranPause: boolean
+  /**
+   * The parent's own say on what counts as learned (see domain/learned.ts): key → true (marked
+   * learned) or false (unmarked). No entry = follow the Discover lessons. Never touches progress.
+   */
+  learnedMarks?: Record<string, boolean>
   pinHash?: string
   pinSalt?: string
 }
