@@ -6,6 +6,7 @@
 | Illustrations (`public/assets/noto/*.svg`: cat, dog and lion faces) | Noto Emoji v2.047, https://github.com/googlefonts/noto-emoji (fetched by `scripts/fetch-assets.ts`) | **Apache License 2.0** | Used where OpenMoji's art is hard for small children to tell apart; list in `src/content/pictureSources.ts`. Credit shown in Parent area → Privacy & about. |
 | Mascot "Hala", app icon, story backgrounds, UI icons | Original artwork for Al Rawda (SVG in source code) | Project-owned | |
 | Coloring pages (`public/assets/coloring/*.svg`) | Original artwork for Al Rawda | Project-owned | |
+| Colouring library (`public/assets/coloring/lib/*.svg`) | 15 original pictures for Al Rawda; 9 adapted from OpenMoji 15.1.0 (apple, orange, pear, strawberry, watermelon, cherries, boat, balloon, mushroom) | Originals: project-owned. Adapted: **CC BY-SA 4.0** | Each file says which it is. Adapted files are modified (shading removed, areas closed, lines thickened) and stay under CC BY-SA 4.0; the change is stated in Parent area → Privacy & about. |
 | Font: Baloo Bhaijaan 2 | `@fontsource-variable/baloo-bhaijaan-2` (Ek Type) | SIL Open Font License 1.1 | Bundled, offline |
 | Font: Amiri Quran | `@fontsource/amiri-quran` (Khaled Hosny) | SIL Open Font License 1.1 | Quran text |
 | Quran text (`content/quran/surahs.json`) | Tanzil Quran Text, Uthmani 1.1, https://tanzil.net | CC BY 3.0, verbatim only | Notice stored in the file; see RELIGIOUS_SOURCES.md |

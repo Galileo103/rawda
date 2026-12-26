@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <!-- Rawda original colouring picture. Each element of #parts is one closed area to colour (data-model = its colour in the model). -->
+  <g id="parts"><rect x="30" y="40" width="12" height="28" rx="2" fill="#fff" data-part="p1" data-model="#a57939" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 4 C48 4 54 12 53 19 C62 22 64 34 57 40 C52 46 42 47 36 43 C30 47 20 46 15 40 C8 34 10 22 19 19 C18 12 24 4 36 4 Z" fill="#fff" data-part="p2" data-model="#5c9e31" stroke="#000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g id="lines"></g>
+</svg>

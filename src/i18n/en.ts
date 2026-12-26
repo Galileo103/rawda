@@ -135,6 +135,12 @@ export const en = {
     size: 'Size',
     color: 'Color {name}',
   },
+  colouring: {
+    title: 'Pictures to colour',
+    redo: 'Redo',
+    clear: 'Start again',
+    done: 'I’m done',
+  },
   writing: {
     title: 'Writing room',
     sub: 'Color letters and numbers',
@@ -352,6 +358,7 @@ export const en = {
     reducedMotion: 'Reduce motion',
     highContrast: 'High contrast',
     rewardsOn: 'Stars and stickers',
+    colourInside: 'Colouring brush stays inside the lines',
     dailyLimit: 'Daily time',
     noLimit: 'No limit',
     child: 'Your child',
@@ -439,7 +446,7 @@ export const en = {
     ],
     creditsTitle: 'Credits & licenses',
     credits: [
-      'Illustrations: OpenMoji — the open-source emoji project (CC BY-SA 4.0), openmoji.org',
+      'Illustrations: OpenMoji — the open-source emoji project (CC BY-SA 4.0), openmoji.org. Some colouring pictures are adapted from OpenMoji (simplified, with thicker lines) and are shared under the same licence.',
       'Cat, dog and lion pictures: Noto Emoji by Google (Apache License 2.0)',
       'Fonts: Baloo Bhaijaan 2 and Amiri Quran (SIL Open Font License)',
       'Voice clips: generated offline with Piper text-to-speech; see docs/ASSETS_LICENSES.md',
@@ -715,6 +722,8 @@ export const en = {
     clapTogether: 'Let’s clap together, slowly!',
     storyQuestions: 'Let’s answer some questions!',
     drawHello: 'Let’s draw!',
+    colourHello: 'Let’s colour!',
+    colourPick: 'Which picture shall we colour?',
     saved: 'Your drawing is saved!',
     theEnd: 'The end!',
     chooseLetter: 'Which letter shall we learn today?',

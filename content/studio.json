@@ -1,9 +1,41 @@
 {
   "stamps": ["2B50", "2764", "1F338", "1F98B", "1F308", "1F431", "1F420", "1F333", "1F697", "1F388", "1F319", "2600", "1F680", "1F3E0"],
   "pages": [
-    { "id": "fish", "file": "fish.svg", "title": { "ar": "سمكة", "en": "Fish" } },
-    { "id": "house", "file": "house.svg", "title": { "ar": "بيت", "en": "House" } },
-    { "id": "flower", "file": "flower.svg", "title": { "ar": "زهرة", "en": "Flower" } },
-    { "id": "butterfly", "file": "butterfly.svg", "title": { "ar": "فراشة", "en": "Butterfly" } }
+    {"id": "fish", "file": "fish.svg", "title": {"ar": "سمكة", "en": "Fish"}},
+    {"id": "house", "file": "house.svg", "title": {"ar": "بيت", "en": "House"}},
+    {"id": "flower", "file": "flower.svg", "title": {"ar": "زهرة", "en": "Flower"}},
+    {"id": "butterfly", "file": "butterfly.svg", "title": {"ar": "فراشة", "en": "Butterfly"}}
+  ],
+  "themes": [
+    {"id": "animals", "picture": "fish", "title": {"ar": "حَيَوَانَات", "en": "Animals"}},
+    {"id": "fruit", "picture": "apple", "title": {"ar": "فَوَاكِه", "en": "Fruit"}},
+    {"id": "vehicles", "picture": "car", "title": {"ar": "مَرْكَبَات", "en": "Vehicles"}},
+    {"id": "nature", "picture": "sun", "title": {"ar": "البَيْتُ وَالطَّبِيعَة", "en": "Home and nature"}}
+  ],
+  "library": [
+    {"id": "fish", "theme": "animals", "level": 1, "title": {"ar": "سَمَكَة", "en": "Fish"}},
+    {"id": "butterfly", "theme": "animals", "level": 1, "title": {"ar": "فَرَاشَة", "en": "Butterfly"}},
+    {"id": "duck", "theme": "animals", "level": 1, "title": {"ar": "بَطَّة", "en": "Duck"}},
+    {"id": "turtle", "theme": "animals", "level": 1, "title": {"ar": "سُلَحْفَاة", "en": "Turtle"}},
+    {"id": "cat", "theme": "animals", "level": 1, "title": {"ar": "قِطَّة", "en": "Cat"}},
+    {"id": "rabbit", "theme": "animals", "level": 1, "title": {"ar": "أَرْنَب", "en": "Rabbit"}},
+    {"id": "apple", "theme": "fruit", "level": 1, "title": {"ar": "تُفَّاحَة", "en": "Apple"}},
+    {"id": "orange", "theme": "fruit", "level": 1, "title": {"ar": "بُرْتُقَالَة", "en": "Orange"}},
+    {"id": "pear", "theme": "fruit", "level": 1, "title": {"ar": "كُمَّثْرَى", "en": "Pear"}},
+    {"id": "strawberry", "theme": "fruit", "level": 1, "title": {"ar": "فَرَاوْلَة", "en": "Strawberry"}},
+    {"id": "watermelon", "theme": "fruit", "level": 1, "title": {"ar": "بَطِّيخ", "en": "Watermelon"}},
+    {"id": "cherries", "theme": "fruit", "level": 1, "title": {"ar": "كَرَز", "en": "Cherries"}},
+    {"id": "car", "theme": "vehicles", "level": 1, "title": {"ar": "سَيَّارَة", "en": "Car"}},
+    {"id": "bus", "theme": "vehicles", "level": 1, "title": {"ar": "حَافِلَة", "en": "Bus"}},
+    {"id": "train", "theme": "vehicles", "level": 1, "title": {"ar": "قِطَار", "en": "Train"}},
+    {"id": "boat", "theme": "vehicles", "level": 1, "title": {"ar": "قَارِب", "en": "Boat"}},
+    {"id": "plane", "theme": "vehicles", "level": 1, "title": {"ar": "طَائِرَة", "en": "Plane"}},
+    {"id": "rocket", "theme": "vehicles", "level": 1, "title": {"ar": "صَارُوخ", "en": "Rocket"}},
+    {"id": "sun", "theme": "nature", "level": 1, "title": {"ar": "شَمْس", "en": "Sun"}},
+    {"id": "tree", "theme": "nature", "level": 1, "title": {"ar": "شَجَرَة", "en": "Tree"}},
+    {"id": "flower", "theme": "nature", "level": 1, "title": {"ar": "زَهْرَة", "en": "Flower"}},
+    {"id": "house", "theme": "nature", "level": 1, "title": {"ar": "بَيْت", "en": "House"}},
+    {"id": "balloon", "theme": "nature", "level": 1, "title": {"ar": "بَالُون", "en": "Balloon"}},
+    {"id": "mushroom", "theme": "nature", "level": 1, "title": {"ar": "فُطْر", "en": "Mushroom"}}
   ]
 }

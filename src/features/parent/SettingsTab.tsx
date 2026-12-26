@@ -73,6 +73,7 @@ export function SettingsTab() {
       <Group id="time" icon="clock" title={P.secTime} now={fmt(P.now, { v: `${minutes(settings.dailyLimitMin)} · ${P.rewardsOn}: ${onOff(settings.rewardsEnabled)}` })}>
         <Segmented<number> label={P.dailyLimit} value={settings.dailyLimitMin} options={[0, 15, 20, 30, 45, 60].map((m) => ({ value: m, label: minutes(m) }))} onChange={(v) => void update({ dailyLimitMin: v })} />
         <Switch label={P.rewardsOn} checked={settings.rewardsEnabled} onChange={(v) => void update({ rewardsEnabled: v })} />
+        <Switch label={P.colourInside} checked={settings.colourInsideLines !== false} onChange={(v) => void update({ colourInsideLines: v })} />
       </Group>
 
       <Group id="sound" icon="speaker" title={P.secSound} now={fmt(P.now, { v: `${P.narration}: ${onOff(settings.narration)}` })}>

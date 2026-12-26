@@ -6,6 +6,7 @@ import { Mascot } from '../../design/Mascot'
 import { Button, Dialog, IconButton, Screen, TopBar } from '../../design/ui'
 import { audio } from '../../services/audio/AudioService'
 import { deleteDrawing, listDrawings } from '../../services/repos/drawings'
+import { libraryPictureOf } from './library'
 import s from './studio.module.css'
 
 export function GalleryScreen() {
@@ -29,7 +30,7 @@ export function GalleryScreen() {
       <div className={s.gallery}>
         {drawings?.map((d, i) => (
           <div key={d.id} className={s.thumb}>
-            <button type="button" onClick={() => navigate(`/studio?open=${d.id}`)} aria-label={`${t.studio.title} ${i + 1}`}>
+            <button type="button" onClick={() => navigate(libraryPictureOf(d.pageId) ? `/colour/${libraryPictureOf(d.pageId)}?open=${d.id}` : `/studio?open=${d.id}`)} aria-label={`${t.studio.title} ${i + 1}`}>
               <img src={d.pngDataUrl} alt="" />
             </button>
             <IconButton className={s.thumbDelete} icon="trash" label={t.common.delete} size={24} onClick={() => setConfirmId(d.id)} />

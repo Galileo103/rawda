@@ -88,6 +88,8 @@ test('wrong answers get gentle feedback and the task stays playable', async ({ p
 })
 
 test('works offline after the first visit (cold start in airplane mode)', async ({ page, context }) => {
+  // The first visit downloads every picture and voice clip (thousands of files) before it can go offline.
+  test.setTimeout(240_000)
   await onboard(page)
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready

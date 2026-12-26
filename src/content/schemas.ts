@@ -394,5 +394,12 @@ export type MovementBreak = z.infer<typeof BreaksZ>[number]
 export const StudioZ = z.object({
   stamps: z.array(Hex).min(1),
   pages: z.array(z.object({ id: Id, file: z.string().min(1), title: z.object({ ar: z.string(), en: z.string() }) })),
+  /** Colouring library shelves; `picture` is the library picture shown on the shelf button. */
+  themes: z.array(z.object({ id: Id, picture: Id, title: z.object({ ar: z.string().min(1), en: z.string().min(1) }) })).default([]),
+  /**
+   * Colouring library: one file per picture at assets/coloring/lib/<id>.svg, made of closed
+   * areas (see scripts/validate-content.ts). Level 1 = a few large areas … 3 = more detail.
+   */
+  library: z.array(z.object({ id: Id, theme: Id, level: z.union([z.literal(1), z.literal(2), z.literal(3)]), title: z.object({ ar: z.string().min(1), en: z.string().min(1) }) })).default([]),
 })
 export type StudioContent = z.infer<typeof StudioZ>

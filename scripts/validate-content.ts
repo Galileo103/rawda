@@ -2,8 +2,10 @@
  * npm run validate:content — schema + cross-reference check for everything in /content.
  * Runs before every build; exits non-zero on any problem.
  */
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import type { Lang } from '../src/domain/types'
-import { loadBundle } from './lib/contentFs'
+import { ROOT, loadBundle } from './lib/contentFs'
 
 const { bundle, errors } = loadBundle()
 
@@ -67,11 +69,37 @@ for (const st of bundle.stories) {
   else letterLinks.set(key, st.id)
 }
 
+/**
+ * Colouring library: every picture has its file, belongs to a shelf, and is made only of closed,
+ * named areas (a path that does not end in Z would let the colour of one area leak into another).
+ */
+const themeIds = new Set(bundle.studio.themes.map((t) => t.id))
+const libraryIds = new Set(bundle.studio.library.map((p) => p.id))
+for (const t of bundle.studio.themes) if (!libraryIds.has(t.picture)) errors.push(`studio.json theme ${t.id}: picture "${t.picture}" is not in the library`)
+for (const p of bundle.studio.library) {
+  if (!themeIds.has(p.theme)) errors.push(`studio.json library ${p.id}: unknown theme "${p.theme}"`)
+  const file = join(ROOT, 'public', 'assets', 'coloring', 'lib', `${p.id}.svg`)
+  if (!existsSync(file)) {
+    errors.push(`studio.json library ${p.id}: missing public/assets/coloring/lib/${p.id}.svg`)
+    continue
+  }
+  const svg = readFileSync(file, 'utf8')
+  const parts = /<g id="parts">([\s\S]*?)<\/g>/.exec(svg)?.[1]
+  const els = parts?.match(/<(path|circle|ellipse|rect|polygon)\b[^>]*>/g) ?? []
+  if (!svg.includes('viewBox="0 0 72 72"')) errors.push(`coloring/lib/${p.id}.svg: viewBox must be "0 0 72 72"`)
+  if (els.length === 0) errors.push(`coloring/lib/${p.id}.svg: no areas inside <g id="parts">`)
+  for (const el of els) {
+    if (!/\bdata-part="[\w-]+"/.test(el)) errors.push(`coloring/lib/${p.id}.svg: an area has no data-part name`)
+    const d = /\bd="([^"]*)"/.exec(el)?.[1]
+    if (el.startsWith('<path') && !/z\s*$/i.test(d ?? '')) errors.push(`coloring/lib/${p.id}.svg: an area is not closed (its path must end with Z)`)
+  }
+}
+
 const items = bundle.activities.reduce((n, a) => n + a.items.length, 0)
 console.log(
   `content: ${bundle.areas.length} areas, ${bundle.activities.length} activities (${items} items), ` +
     `${bundle.stories.length} stories, ${bundle.lexicon.size} words, ${bundle.rewards.length} rewards, ` +
-    `${bundle.studio.pages.length} coloring pages, ` +
+    `${bundle.studio.pages.length} coloring pages, ${bundle.studio.library.length} library pictures, ` +
     `${bundle.quran ? `Quran: ${bundle.quran.surahs.length} surahs` : 'no Quran data'}`,
 )
 

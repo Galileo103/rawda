@@ -139,6 +139,12 @@ export const ar: RawDict = {
     size: 'الحجم',
     color: 'اللون {name}',
   },
+  colouring: {
+    title: 'صور للتلوين',
+    redo: 'إعادة',
+    clear: 'البدء من جديد',
+    done: 'انتهيت',
+  },
   writing: {
     title: 'غرفة الكتابة',
     sub: 'نلوّن الحروف والأرقام',
@@ -360,6 +366,7 @@ export const ar: RawDict = {
     reducedMotion: 'تقليل الحركة',
     highContrast: 'تباين عالٍ',
     rewardsOn: 'النجوم والملصقات',
+    colourInside: 'فرشاة التلوين تبقى داخل الخطوط',
     dailyLimit: 'الوقت اليومي',
     noLimit: 'بلا حد',
     child: 'طفلك',
@@ -447,7 +454,7 @@ export const ar: RawDict = {
     ],
     creditsTitle: 'الشكر والتراخيص',
     credits: [
-      'الرسوم: OpenMoji — مشروع رموز تعبيرية مفتوح المصدر (CC BY-SA 4.0)، openmoji.org',
+      'الرسوم: OpenMoji — مشروع رموز تعبيرية مفتوح المصدر (CC BY-SA 4.0)، openmoji.org. بعض صور التلوين معدّلة عن OpenMoji (مبسّطة وبخطوط أسمك) ومتاحة بالترخيص نفسه.',
       'صور القطة والكلب والأسد: Noto Emoji من Google (رخصة Apache 2.0)',
       'الخطوط: Baloo Bhaijaan 2 و Amiri Quran (رخصة SIL المفتوحة للخطوط)',
       'المقاطع الصوتية: مولّدة دون إنترنت بمحرّك Piper؛ انظر docs/ASSETS_LICENSES.md',
@@ -776,6 +783,8 @@ export const ar: RawDict = {
     clapTogether: 'هَيَّا نُصَفِّقُ مَعًا بِبُطْءٍ!',
     storyQuestions: 'هَيَّا نُجِيبُ عَنْ بَعْضِ الْأَسْئِلَةِ!',
     drawHello: 'هَيَّا نَرْسُمُ!',
+    colourHello: 'هَيَّا نُلَوِّنُ!',
+    colourPick: 'أَيَّ صُورَةٍ نُلَوِّنُ؟',
     saved: 'حَفِظْنَا الرَّسْمَةَ!',
     theEnd: 'النِّهَايَةُ!',
     chooseLetter: 'أَيَّ حَرْفٍ نَتَعَلَّمُ الْيَوْمَ؟',

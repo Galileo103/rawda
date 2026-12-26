@@ -226,3 +226,111 @@
   min-width: 52px !important;
   min-height: 52px !important;
 }
+
+/* Colouring library: the shelf and the colouring screen. */
+.paper.square {
+  width: min(100%, calc(100dvh - 250px));
+  aspect-ratio: 1;
+}
+
+.colourBar,
+.colourBarEnd {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.colourBar {
+  justify-content: space-between;
+}
+
+.redo svg {
+  transform: scaleX(-1);
+}
+
+.colourDone {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.colourTool[aria-pressed='true'] {
+  box-shadow: 0 0 0 4px var(--ink), var(--shadow);
+  transform: scale(1.08);
+}
+
+.bigSwatch {
+  width: 64px;
+  height: 64px;
+}
+
+.clearAsk {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.shelfThemes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.shelfTheme {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.shelfTheme img {
+  width: min(100%, 96px);
+  aspect-ratio: 1;
+}
+
+.shelfTheme[aria-selected='true'] {
+  border-color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.shelfGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.shelfPicture {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.shelfPicture img {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.shelfBlank {
+  border-style: dashed;
+  color: var(--ink);
+  aspect-ratio: 1;
+}
+
+@media (max-width: 520px) {
+  .shelfThemes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shelfGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
