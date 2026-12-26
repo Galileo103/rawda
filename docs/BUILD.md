@@ -6,6 +6,7 @@
 - Narration rendering only (`npm run audio:render`): Python 3 and ffmpeg on PATH.
   - **Arabic** uses a Microsoft neural voice that reads the fully vowelled Modern Standard Arabic text correctly (default `ar-EG-SalmaNeural`, Egyptian fus'ha, 10% slower for children). `pip install edge-tts` is enough: it talks to Microsoft Edge's Read Aloud service during the build, no key needed. For the official Azure AI Speech service (same voices, free tier is far more than enough) set `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`. Internet is needed only on the build machine; the app stays offline.
   - To try other Arabic voices: `npm run audio:sample`, listen in `.audio-cache/samples/`, then `RAWDA_AR_VOICE=ar-SA-ZariyahNeural npm run audio:render`. A voice change re-renders all Arabic clips automatically.
+  - **Google AI Studio (Gemini TTS)** voices are selected with a `gemini:` prefix, e.g. `RAWDA_AR_VOICE=gemini:Kore`. Create a key at https://aistudio.google.com/apikey and set `GEMINI_API_KEY` (never commit it). `RAWDA_GEMINI_MODEL` picks the model (default `gemini-2.5-flash-preview-tts`), `GEMINI_RPM` the request rate (default 10/min for the free tier). Sample first: `npm run audio:sample -- gemini:Kore gemini:Leda gemini:Sulafat`. A generative voice can occasionally skip or misread a word, so listen to the samples before a full render.
   - **English** uses offline Piper TTS: `pip install piper-tts` plus one voice file in `.tools/voices/`:
 
   ```bash

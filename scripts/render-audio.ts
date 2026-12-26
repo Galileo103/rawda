@@ -6,14 +6,17 @@
  *  - neural: Microsoft neural voices, which read fully vowelled Modern Standard Arabic
  *    correctly. Needs Python + `pip install edge-tts` (no key), or AZURE_SPEECH_KEY +
  *    AZURE_SPEECH_REGION for the official Azure AI Speech service (same voices).
+ *  - gemini: Google AI Studio (Gemini TTS) voices, steered to read slowly and exactly as
+ *    vowelled. Needs GEMINI_API_KEY; select with RAWDA_AR_VOICE=gemini:<voice>.
  *  - piper:  offline Piper TTS. Needs `pip install piper-tts` and a voice in .tools/voices.
  *
  * Incremental: existing clips are kept. Changing a language's voice re-renders that
- * language from scratch (the manifest records which voice produced each language).
+ * language's clips beside the old ones and swaps when complete (see switchVoice; the
+ * manifest records which voice produced each language).
  * Compare Arabic voices first with `npm run audio:sample`.
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { collectNarration } from '../src/content/narration'
 import type { Lang } from '../src/domain/types'
@@ -21,15 +24,32 @@ import { rawDictionaries } from '../src/i18n'
 import { clipKey } from '../src/services/audio/clipKey'
 import { ROOT, loadBundle } from './lib/contentFs'
 
-export type VoiceSpec = { engine: 'neural'; voice: string; rate: string } | { engine: 'piper'; model: string }
+export type VoiceSpec =
+  | { engine: 'neural'; voice: string; rate: string }
+  | { engine: 'piper'; model: string }
+  | { engine: 'gemini'; model: string; voice: string; tempo: number }
 
 /** Default Arabic voice: Modern Standard Arabic (الفصحى). Override with RAWDA_AR_VOICE. */
 export const DEFAULT_AR_VOICE = 'ar-SA-ZariyahNeural'
 /** A little slower than normal speech: clearer for young children. */
 export const CHILD_RATE = '-10%'
+/** Gemini TTS model (Google AI Studio). Override with RAWDA_GEMINI_MODEL. */
+export const GEMINI_MODEL = process.env.RAWDA_GEMINI_MODEL ?? 'gemini-2.5-flash-preview-tts'
+/**
+ * Gemini has no speaking-rate setting, so its clips are slowed afterwards (pitch kept).
+ * 0.9 = 10% slower, matching CHILD_RATE. Override with RAWDA_GEMINI_TEMPO.
+ */
+export const GEMINI_TEMPO = Number(process.env.RAWDA_GEMINI_TEMPO ?? '0.9')
+
+/** "gemini:Kore" selects a Gemini voice (needs GEMINI_API_KEY); anything else is a Microsoft neural voice. */
+export function arabicVoice(name: string): VoiceSpec {
+  return name.startsWith('gemini:')
+    ? { engine: 'gemini', model: GEMINI_MODEL, voice: name.slice('gemini:'.length), tempo: GEMINI_TEMPO }
+    : { engine: 'neural', voice: name, rate: CHILD_RATE }
+}
 
 const VOICES: Record<Lang, VoiceSpec> = {
-  ar: { engine: 'neural', voice: process.env.RAWDA_AR_VOICE ?? DEFAULT_AR_VOICE, rate: CHILD_RATE },
+  ar: arabicVoice(process.env.RAWDA_AR_VOICE ?? DEFAULT_AR_VOICE),
   en: { engine: 'piper', model: join(ROOT, '.tools', 'voices', 'en_US-hfc_female-medium.onnx') },
 }
 const AUDIO_DIR = join(ROOT, 'public', 'assets', 'audio')
@@ -45,7 +65,9 @@ interface Manifest {
 }
 
 export function voiceId(spec: VoiceSpec): string {
-  return spec.engine === 'neural' ? `neural:${spec.voice}@${spec.rate}` : `piper:${basename(spec.model, '.onnx')}`
+  if (spec.engine === 'neural') return `neural:${spec.voice}@${spec.rate}`
+  if (spec.engine === 'gemini') return `gemini:${spec.model}/${spec.voice}@${spec.tempo}`
+  return `piper:${basename(spec.model, '.onnx')}`
 }
 
 /**
@@ -60,6 +82,8 @@ export function synthesize(spec: VoiceSpec, jobs: { key: string; text: string }[
   writeFileSync(jobsFile, JSON.stringify(jobs.map((j) => ({ text: j.text, out: files.get(j.key) }))), 'utf8')
   if (spec.engine === 'neural') {
     execFileSync(PYTHON, [join(ROOT, 'scripts', 'neural_batch.py'), spec.voice, spec.rate, jobsFile], { stdio: 'inherit' })
+  } else if (spec.engine === 'gemini') {
+    execFileSync(PYTHON, [join(ROOT, 'scripts', 'gemini_batch.py'), spec.model, spec.voice, jobsFile], { stdio: 'inherit' })
   } else {
     execFileSync(PYTHON, [join(ROOT, 'scripts', 'piper_batch.py'), spec.model, jobsFile], { stdio: 'inherit' })
   }
@@ -68,13 +92,22 @@ export function synthesize(spec: VoiceSpec, jobs: { key: string; text: string }[
   return files
 }
 
-/** Trims leading/trailing silence and encodes mono 48 kbps: plenty for speech, small for the offline bundle. */
-export function finalize(input: string, mp3: string): void {
+/**
+ * Trims leading/trailing silence and encodes mono 48 kbps: plenty for speech, small for the offline bundle.
+ * A tempo below 1 slows the speech without changing its pitch.
+ */
+export function finalize(input: string, mp3: string, tempo = 1): void {
+  const trim = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse'
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-i', input,
-    '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse',
+    '-af', tempo === 1 ? trim : `${trim},atempo=${tempo}`,
     '-ac', '1', '-b:a', '48k', mp3,
   ])
+}
+
+/** The post-processing tempo a voice needs (only Gemini voices are slowed afterwards). */
+export function tempoOf(spec: VoiceSpec): number {
+  return spec.engine === 'gemini' ? spec.tempo : 1
 }
 
 function readManifest(): Manifest {
@@ -83,6 +116,38 @@ function readManifest(): Manifest {
   } catch {
     return { version: 2, clips: {} }
   }
+}
+
+/**
+ * A voice change renders the new voice beside the old one, in .audio-cache/next/, so the app
+ * keeps speaking with the old clips until the new set is complete; then the folders swap.
+ * Only lines the old voice already speaks are re-voiced: caption-only lines stay caption-only.
+ * RENDER_LIMIT=n renders at most n clips per run (free API tiers); run again to continue.
+ * Returns the voice the language's clips now come from.
+ */
+function switchVoice(lang: Lang, spec: VoiceSpec, before: string, dir: string, wanted: Map<string, { text: string }>): string {
+  const id = voiceId(spec)
+  const next = join(TMP, 'next', lang, id.replace(/[^\w.@-]+/g, '_'))
+  mkdirSync(next, { recursive: true })
+  const keys = readdirSync(dir).map((f) => f.replace(/\.mp3$/, '')).filter((k) => wanted.has(k))
+  const pending = () => keys.filter((k) => !existsSync(join(next, `${k}.mp3`)))
+
+  const batch = pending().slice(0, Number(process.env.RENDER_LIMIT ?? Infinity))
+  if (batch.length) {
+    console.log(`${lang}: voice change ${before} → ${id}; rendering ${batch.length} of ${pending().length} remaining clip(s)…`)
+    const rendered = synthesize(spec, batch.map((k) => ({ key: k, text: wanted.get(k)!.text })), join(TMP, lang))
+    for (const [key, file] of rendered) finalize(file, join(next, `${key}.mp3`), tempoOf(spec))
+  }
+
+  const left = pending().length
+  if (left > 0) {
+    console.log(`${lang}: ${keys.length - left}/${keys.length} clips ready in the new voice; the app keeps ${before} until all are done`)
+    return before
+  }
+  rmSync(dir, { recursive: true, force: true })
+  renameSync(next, dir)
+  console.log(`${lang}: all ${keys.length} clips ready — switched to ${id}`)
+  return id
 }
 
 function main() {
@@ -113,9 +178,8 @@ function main() {
     mkdirSync(dir, { recursive: true })
     const before = previous.voices?.[lang]
     if (before && before !== id) {
-      console.log(`${lang}: voice changed (${before} → ${id}), rendering everything again`)
-      rmSync(dir, { recursive: true, force: true })
-      mkdirSync(dir, { recursive: true })
+      voices[lang] = switchVoice(lang, spec, before, dir, wanted)
+      continue
     }
     // Record the configured voice only once every clip of the language comes from it.
     voices[lang] = before ?? id
@@ -131,7 +195,7 @@ function main() {
     }
     console.log(`${lang}: rendering ${todo.length} clip(s) with ${id}…`)
     const rendered = synthesize(spec, todo.map(([key, l]) => ({ key, text: l.text })), join(TMP, lang))
-    for (const [key, file] of rendered) finalize(file, join(dir, `${key}.mp3`))
+    for (const [key, file] of rendered) finalize(file, join(dir, `${key}.mp3`), tempoOf(spec))
     if (rendered.size === todo.length) voices[lang] = id
     else console.error(`${lang}: ${todo.length - rendered.size} clip(s) failed; run again to retry`)
   }

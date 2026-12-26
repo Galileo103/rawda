@@ -5,12 +5,14 @@
  *
  * All candidates read Modern Standard Arabic (الفصحى) from the fully vowelled text; they
  * differ in timbre and in regional colouring of a few sounds (for example ج).
+ *
+ * Google AI Studio voices: `npm run audio:sample -- gemini:Kore gemini:Leda` (needs GEMINI_API_KEY).
  */
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { dictionaries } from '../src/i18n'
 import { ROOT } from './lib/contentFs'
-import { CHILD_RATE, DEFAULT_AR_VOICE, finalize, synthesize } from './render-audio'
+import { DEFAULT_AR_VOICE, arabicVoice, finalize, synthesize, tempoOf } from './render-audio'
 
 const CANDIDATES = [
   DEFAULT_AR_VOICE,
@@ -34,11 +36,12 @@ const LINES = [
 const voices = process.argv.slice(2).length ? process.argv.slice(2) : CANDIDATES
 const outRoot = join(ROOT, '.audio-cache', 'samples')
 for (const voice of voices) {
-  const dir = join(outRoot, voice)
+  const dir = join(outRoot, voice.replace(':', '-'))
   mkdirSync(dir, { recursive: true })
   console.log(`${voice}:`)
-  const rendered = synthesize({ engine: 'neural', voice, rate: CHILD_RATE }, LINES, join(dir, 'raw'))
-  for (const [key, file] of rendered) finalize(file, join(dir, `${key}.mp3`))
+  const spec = arabicVoice(voice)
+  const rendered = synthesize(spec, LINES, join(dir, 'raw'))
+  for (const [key, file] of rendered) finalize(file, join(dir, `${key}.mp3`), tempoOf(spec))
   if (rendered.size < LINES.length) console.error(`  ${LINES.length - rendered.size} line(s) failed`)
 }
 console.log(`\nListen in ${outRoot}, then: RAWDA_AR_VOICE=<voice> npm run audio:render`)
