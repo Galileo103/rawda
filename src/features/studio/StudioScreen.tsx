@@ -42,7 +42,9 @@ export function StudioScreen() {
   const [tool, setTool] = useState<Tool>('brush')
   const [color, setColor] = useState<ColorKey>('blue')
   const [size, setSize] = useState(1)
-  const [stamp, setStamp] = useState(content.studio.stamps[0] ?? '2B50')
+  const [stickerTray, setStickerTray] = useState(0)
+  const [stamp, setStamp] = useState(content.studio.stickers[0]?.items[0]?.image ?? '2B50')
+  const [bigStamp, setBigStamp] = useState(false)
   const [shape, setShape] = useState<StampShape>('circle')
   const [tray, setTray] = useState<'stamps' | 'shapes' | null>(null)
   const [pageId, setPageId] = useState<string | undefined>()
@@ -165,7 +167,7 @@ export function StudioScreen() {
       c.fill()
       audio.sfx('pop')
     } else if (tool === 'stamp') {
-      const sizePx = 170
+      const sizePx = bigStamp ? 260 : 150
       loadImage(openmojiUrl(stamp))
         .then((img) => c.drawImage(img, p.x - sizePx / 2, p.y - sizePx / 2, sizePx, sizePx))
         .catch(() => {
@@ -270,7 +272,7 @@ export function StudioScreen() {
         </div>
       </div>
 
-      <div className={s.layout}>
+      <div className={`${s.layout} ${tray === 'stamps' ? s.withStickers : ''}`}>
         <div className={s.tools}>
           {toolBtn('brush', 'brush', t.studio.brush, () => setTray(null))}
           {toolBtn('eraser', 'eraser', t.studio.eraser, () => setTray(null))}
@@ -300,9 +302,31 @@ export function StudioScreen() {
 
       {tray === 'stamps' && (
         <div className={s.tray} role="group" aria-label={t.studio.stamps}>
-          {content.studio.stamps.map((hex) => (
-            <button key={hex} type="button" className={s.trayBtn} aria-pressed={stamp === hex} onClick={() => setStamp(hex)} aria-label={hex}>
-              <OpenMoji hex={hex} alt="" size={52} />
+          <div className={s.trayTabs} role="tablist">
+            {content.studio.stickers.map((tr, i) => (
+              <button key={tr.id} type="button" role="tab" className={s.trayTab} aria-selected={stickerTray === i} aria-label={tr.id} data-testid={`stickers-${tr.id}`} onClick={() => setStickerTray(i)}>
+                <OpenMoji hex={tr.items[0]?.image ?? '2B50'} alt="" size={30} />
+              </button>
+            ))}
+            <button type="button" className={`${s.trayTab} ${s.traySize}`} aria-pressed={bigStamp} aria-label={t.studio.size} data-testid="sticker-size" onClick={() => setBigStamp(!bigStamp)}>
+              <OpenMoji hex={stamp} alt="" size={bigStamp ? 34 : 18} />
+            </button>
+          </div>
+          {content.studio.stickers[stickerTray]?.items.map((st) => (
+            <button
+              key={st.image}
+              type="button"
+              className={s.trayBtn}
+              aria-pressed={stamp === st.image}
+              aria-label={st.title[settings.uiLang]}
+              data-testid={`sticker-${st.image}`}
+              onClick={() => {
+                // The sticker says its name: she chooses by sight and by ear.
+                void audio.speak(st.title[lang], lang)
+                setStamp(st.image)
+              }}
+            >
+              <OpenMoji hex={st.image} alt="" size={52} />
             </button>
           ))}
         </div>
@@ -318,7 +342,8 @@ export function StudioScreen() {
       )}
 
       <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-        <div className={s.palette} role="radiogroup" aria-label={t.studio.color.replace('{name}', '')}>
+        {/* Stickers have their own colours: the palette makes room for the sticker trays. */}
+        <div className={s.palette} role="radiogroup" aria-label={t.studio.color.replace('{name}', '')} hidden={tool === 'stamp'}>
           {COLOR_KEYS.map((k) => (
             <button
               key={k}

@@ -36,7 +36,7 @@ describe('bundled content', () => {
   it('ships every illustration offline', () => {
     const hexes = new Set<string>([...content.lexicon.values()].map((e) => e.image))
     content.rewards.forEach((r) => hexes.add(r.hex))
-    content.studio.stamps.forEach((h) => hexes.add(h))
+    for (const tray of content.studio.stickers) for (const st of tray.items) hexes.add(st.image)
     for (const hex of hexes) expect(existsSync(join(ROOT, 'public', 'assets', picturePath(hex))), hex).toBe(true)
     for (const p of content.studio.pages) expect(existsSync(join(ROOT, 'public', 'assets', 'coloring', p.file)), p.file).toBe(true)
   })

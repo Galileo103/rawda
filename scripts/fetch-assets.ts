@@ -33,7 +33,7 @@ for (const r of bundle.rewards) hexes.add(r.hex)
 for (const h of bundle.hadiths?.items ?? []) hexes.add(h.icon)
 // My revision cards and the Hadiths card on the Islamic map.
 for (const h of ['1F392', '1F31F', '1F932']) hexes.add(h)
-for (const s of bundle.studio.stamps) hexes.add(s)
+for (const tray of bundle.studio.stickers) for (const st of tray.items) hexes.add(st.image)
 for (const a of bundle.activities) {
   visit(a.icon)
   for (const item of a.items as Record<string, unknown>[]) {

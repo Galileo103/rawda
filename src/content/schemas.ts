@@ -392,7 +392,15 @@ export const BreaksZ = z.array(z.object({ id: Id, lex: Id, say: z.object({ ar: z
 export type MovementBreak = z.infer<typeof BreaksZ>[number]
 
 export const StudioZ = z.object({
-  stamps: z.array(Hex).min(1),
+  /** Sticker trays for the drawing studio; a tray's first sticker is the picture on its tab. */
+  stickers: z
+    .array(
+      z.object({
+        id: Id,
+        items: z.array(z.object({ image: Hex, title: z.object({ ar: z.string().min(1), en: z.string().min(1) }) })).min(1),
+      }),
+    )
+    .min(1),
   pages: z.array(z.object({ id: Id, file: z.string().min(1), title: z.object({ ar: z.string(), en: z.string() }) })),
   /** Colouring library shelves; `picture` is the library picture shown on the shelf button. */
   themes: z.array(z.object({ id: Id, picture: Id, title: z.object({ ar: z.string().min(1), en: z.string().min(1) }) })).default([]),

@@ -300,3 +300,40 @@ test('every drawing guide opens with as many steps as it has spoken lines', asyn
     await expect(page.getByTestId('draw-guide')).toHaveCount(0)
   }
 })
+
+test('stickers: five trays chosen by picture, a small or big sticker lands where she taps', async ({ page }) => {
+  for (const size of [
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size)
+    if (size.width === 1024) await onboard(page)
+    await page.goto('./#/studio')
+    await page.getByRole('button', { name: 'ملصقات' }).click()
+    await expect(page.locator('[data-testid^="stickers-"]')).toHaveCount(5)
+    await expect(page.locator('[data-testid^="sticker-1F"], [data-testid^="sticker-2"]')).toHaveCount(8)
+    await page.getByTestId('stickers-food').click()
+    await page.getByTestId('sticker-1F34E').click()
+    await expect(page.getByTestId('sticker-1F34E')).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTestId('sticker-size').click()
+    // The trays fit on the screen with the paper: nothing to scroll to.
+    expect(await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight)).toBeLessThanOrEqual(1)
+    await shot(page, `${size.width}-stickers`)
+
+    const paper = page.locator('canvas')
+    const alphaAt = (fx: number, fy: number) =>
+      paper.evaluate(
+        (c, [x, y]) => {
+          const el = c as HTMLCanvasElement
+          return (el.getContext('2d') as CanvasRenderingContext2D).getImageData(Math.round(el.width * x), Math.round(el.height * y), 1, 1).data[3]
+        },
+        [fx, fy] as const,
+      )
+    const box = (await paper.boundingBox())!
+    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5)
+    // The big apple covers its centre and reaches well away from it; a small one would not.
+    await expect.poll(() => alphaAt(0.5, 0.55)).toBe(255)
+    await expect.poll(() => alphaAt(0.5 + 80 / 1200, 0.55)).toBe(255)
+    await shot(page, `${size.width}-stickers-placed`)
+  }
+})

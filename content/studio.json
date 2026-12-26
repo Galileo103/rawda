@@ -1,5 +1,56 @@
 {
-  "stamps": ["2B50", "2764", "1F338", "1F98B", "1F308", "1F431", "1F420", "1F333", "1F697", "1F388", "1F319", "2600", "1F680", "1F3E0"],
+  "stickers": [
+    {"id": "animals", "items": [
+      {"image": "1F431", "title": {"ar": "قِطَّة", "en": "cat"}},
+      {"image": "1F436", "title": {"ar": "كَلْب", "en": "dog"}},
+      {"image": "1F430", "title": {"ar": "أَرْنَب", "en": "rabbit"}},
+      {"image": "1F98B", "title": {"ar": "فَرَاشَة", "en": "butterfly"}},
+      {"image": "1F420", "title": {"ar": "سَمَكَة", "en": "fish"}},
+      {"image": "1F426", "title": {"ar": "طَائِر", "en": "bird"}},
+      {"image": "1F981", "title": {"ar": "أَسَد", "en": "lion"}},
+      {"image": "1F422", "title": {"ar": "سُلَحْفَاة", "en": "turtle"}}
+    ]},
+    {"id": "sky", "items": [
+      {"image": "2600", "title": {"ar": "شَمْس", "en": "sun"}},
+      {"image": "1F319", "title": {"ar": "هِلَال", "en": "moon"}},
+      {"image": "2B50", "title": {"ar": "نَجْمَة", "en": "star"}},
+      {"image": "1F308", "title": {"ar": "قَوْسُ قُزَح", "en": "rainbow"}},
+      {"image": "2601", "title": {"ar": "غَيْمَة", "en": "cloud"}},
+      {"image": "1F333", "title": {"ar": "شَجَرَة", "en": "tree"}},
+      {"image": "1F338", "title": {"ar": "زَهْرَة", "en": "flower"}},
+      {"image": "1F33B", "title": {"ar": "عَبَّادُ الشَّمْس", "en": "sunflower"}}
+    ]},
+    {"id": "food", "items": [
+      {"image": "1F34E", "title": {"ar": "تُفَّاحَة", "en": "apple"}},
+      {"image": "1F34C", "title": {"ar": "مَوْز", "en": "banana"}},
+      {"image": "1F353", "title": {"ar": "فَرَاوْلَة", "en": "strawberry"}},
+      {"image": "1F349", "title": {"ar": "بِطِّيخَة", "en": "watermelon"}},
+      {"image": "1F34A", "title": {"ar": "بُرْتُقَالَة", "en": "orange"}},
+      {"image": "1F955", "title": {"ar": "جَزَرَة", "en": "carrot"}},
+      {"image": "1F382", "title": {"ar": "كَعْكَة", "en": "cake"}},
+      {"image": "1F368", "title": {"ar": "مُثَلَّجَات", "en": "ice cream"}}
+    ]},
+    {"id": "go", "items": [
+      {"image": "1F697", "title": {"ar": "سَيَّارَة", "en": "car"}},
+      {"image": "1F68C", "title": {"ar": "حَافِلَة", "en": "bus"}},
+      {"image": "1F682", "title": {"ar": "قِطَار", "en": "train"}},
+      {"image": "2708", "title": {"ar": "طَائِرَة", "en": "airplane"}},
+      {"image": "1F680", "title": {"ar": "صَارُوخ", "en": "rocket"}},
+      {"image": "26F5", "title": {"ar": "مَرْكَب", "en": "sailboat"}},
+      {"image": "1F6B2", "title": {"ar": "دَرَّاجَة", "en": "bicycle"}},
+      {"image": "1F3E0", "title": {"ar": "بَيْت", "en": "house"}}
+    ]},
+    {"id": "fun", "items": [
+      {"image": "2764", "title": {"ar": "قَلْب", "en": "heart"}},
+      {"image": "1F388", "title": {"ar": "بَالُون", "en": "balloon"}},
+      {"image": "1F381", "title": {"ar": "هَدِيَّة", "en": "gift"}},
+      {"image": "1F451", "title": {"ar": "تَاج", "en": "crown"}},
+      {"image": "1F380", "title": {"ar": "شَرِيط", "en": "ribbon"}},
+      {"image": "26BD", "title": {"ar": "كُرَة", "en": "ball"}},
+      {"image": "1F9F8", "title": {"ar": "دُبٌّ مَحْشُوّ", "en": "teddy bear"}},
+      {"image": "1FA81", "title": {"ar": "طَائِرَةٌ وَرَقِيَّة", "en": "kite"}}
+    ]}
+  ],
   "pages": [
     {"id": "fish", "file": "fish.svg", "title": {"ar": "سمكة", "en": "Fish"}},
     {"id": "house", "file": "house.svg", "title": {"ar": "بيت", "en": "House"}},

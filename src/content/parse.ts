@@ -43,7 +43,7 @@ export interface ContentBundle {
   errors: string[]
 }
 
-const EMPTY_STUDIO: StudioContent = { stamps: ['2B50'], pages: [], themes: [], library: [], guides: [] }
+const EMPTY_STUDIO: StudioContent = { stickers: [{ id: 'fun', items: [{ image: '2B50', title: { ar: 'نَجْمَة', en: 'star' } }] }], pages: [], themes: [], library: [], guides: [] }
 
 /** Stable identity for a Visual (dedupe distractors, compare answers). */
 export function visualKey(v: Visual): string {

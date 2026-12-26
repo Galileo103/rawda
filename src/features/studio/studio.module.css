@@ -446,3 +446,44 @@
   letter-spacing: 2px;
   cursor: pointer;
 }
+
+/* Sticker trays: picture tabs to choose a tray, and one button for small or big stickers. */
+.trayTabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-basis: 100%;
+}
+
+.trayTab {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.trayTab[aria-selected='true'] {
+  border-color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.traySize {
+  margin-inline-start: 14px;
+  border-radius: 50%;
+  border-style: dashed;
+  border-color: var(--ink);
+}
+
+.palette[hidden] {
+  display: none;
+}
+
+
+/* The sticker trays are two rows tall: the paper gives up that much so nothing scrolls off. */
+.withStickers .paper {
+  width: min(100%, calc((100dvh - 310px) * 4 / 3));
+}
