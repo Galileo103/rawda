@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Rawda Install Guide</title>
+<style>
+  @font-face { font-family: Baloo; src: url(../node_modules/@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-wght-normal.woff2) format('woff2'); font-weight: 400 800; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: Baloo; src: url(../node_modules/@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-wght-normal.woff2) format('woff2'); font-weight: 400 800; }
+  :root { --cream:#FFF8EC; --orange:#FF8A5B; --purple:#8a6de0; --ink:#33264a; --yellow:#FFC83D; --green:#3fbf8f; --blue:#4fa3e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow: hidden; }
+  body { width: 1080px; height: 1350px; font-family: Baloo, sans-serif; color: var(--ink); background: var(--cream); position: relative; }
+  header { background: var(--purple); color: #fff; padding: 46px 64px 40px; display: flex; align-items: center; gap: 30px; border-radius: 0 0 60px 60px; }
+  header img { width: 120px; height: 120px; border-radius: 30px; border: 5px solid #fff; }
+  h1 { font-size: 60px; font-weight: 800; line-height: 1.1; }
+  h1 small { display: block; font-size: 30px; font-weight: 600; color: var(--yellow); margin-top: 8px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 40px 50px 0; }
+  .col { background: #fff; border-radius: 34px; padding: 28px 28px 24px; box-shadow: 0 8px 22px rgba(51,38,74,.09); border-top: 10px solid var(--c); }
+  .col h2 { font-size: 40px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+  .col h2 em { font-style: normal; font-size: 24px; font-weight: 700; color: #fff; background: var(--c); padding: 2px 16px; border-radius: 999px; }
+  ol { list-style: none; margin-top: 18px; counter-reset: s; }
+  li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; font-size: 27px; line-height: 1.4; font-weight: 600; padding: 12px 0; border-bottom: 2px dashed #eee3d3; }
+  li:last-child { border-bottom: 0; }
+  li::before { content: counter(s, arabic-indic); flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: #fff; font-size: 26px; font-weight: 800; display: grid; place-items: center; margin-top: 2px; }
+  li small { display: block; font-size: 22px; font-weight: 500; color: #6b5d80; }
+  .k { display: inline-block; direction: ltr; background: #f3eefc; border: 2px solid #ddd2f5; border-radius: 10px; padding: 0 10px; font-size: 24px; font-weight: 700; color: var(--ink); }
+  .tips { margin: 30px 50px 0; background: #fff3d6; border: 3px solid var(--yellow); border-radius: 30px; padding: 22px 30px; }
+  .tips h3 { font-size: 32px; font-weight: 800; }
+  .tips p { font-size: 25px; line-height: 1.45; font-weight: 600; margin-top: 6px; }
+  .tips p::before { content: '★ '; color: var(--orange); }
+  .ready { display: flex; align-items: flex-end; justify-content: center; gap: 24px; margin-top: 18px; }
+  .ready img { width: 150px; }
+  .ready p { font-size: 44px; font-weight: 800; color: var(--purple); margin-bottom: 40px; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  footer b { font-size: 38px; font-weight: 800; }
+  footer span { display: block; font-size: 32px; direction: ltr; text-align: right; color: #fff; font-weight: 700; }
+  .qr { background: #fff; padding: 9px; border-radius: 16px; }
+  .qr svg { width: 110px; height: 110px; display: block; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../public/icon.svg" alt="">
+    <h1>ثبّت «الروضة» على موبايلك<small>في أقل من دقيقة، ومن غير متجر تطبيقات</small></h1>
+  </header>
+
+  <div class="cols">
+    <div class="col" style="--c:var(--green)">
+      <h2>أندرويد <em>Chrome</em></h2>
+      <ol>
+        <li><div>افتح الرابط في متصفح <b>Chrome</b><small>أو امسح كود الـ QR بالكاميرا</small></div></li>
+        <li><div>اضغط على النقاط الثلاث <span class="k">⋮</span> فوق</div></li>
+        <li><div>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></div></li>
+        <li><div>اضغط <b>«تثبيت»</b>، وهتلاقي أيقونة البومة على الشاشة</div></li>
+      </ol>
+    </div>
+    <div class="col" style="--c:var(--blue)">
+      <h2>آيفون <em>Safari</em></h2>
+      <ol>
+        <li><div>افتح الرابط في متصفح <b>Safari</b><small>لازم Safari بالذات على الآيفون</small></div></li>
+        <li><div>اضغط زر المشاركة <span class="k">⬆︎</span> تحت</div></li>
+        <li><div>انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b></div></li>
+        <li><div>اضغط <b>«إضافة»</b>، وهتلاقي أيقونة البومة على الشاشة</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h3>نصائح مهمة</h3>
+    <p>افتحه أول مرة وأنت متصل بالإنترنت لحد ما يحمّل، وبعدها يشتغل من غير نت.</p>
+    <p>بيفتح بملء الشاشة زي أي تطبيق، وبيتحدّث لوحده.</p>
+    <p>ركن الوالدين: اضغط مطوّلًا على زر الوالدين وأدخل رقمك السرّي.</p>
+  </div>
+
+  <div class="ready"><img src="../public/assets/art/E001.svg" alt=""><p>وكده طفلك جاهز يتعلّم ويلعب!</p><img src="../public/assets/art/E002.svg" alt=""></div>
+
+  <footer>
+    <div><b>افتح الرابط من موبايلك</b><span>galileo103.github.io/rawda</span></div>
+    <div class="qr" id="qr"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    const q = qrcode(0, 'M'); q.addData('https://galileo103.github.io/rawda/'); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  </script>
+</body>
+</html>
